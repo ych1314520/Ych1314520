@@ -1,0 +1,25 @@
+name: drop-glass-html
+on:
+  push:
+    paths:
+      - '.github/workflows/drop-glass-html.yml'
+  workflow_dispatch:
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: drop
+        run: |
+          set -e
+          grep -n 'glass.html' README.md || true
+          sed -i '/glass.html/d' README.md
+          git rm -q glass.html || true
+          git rm -q .github/workflows/drop-glass-html.yml
+          git config user.name ych1314520
+          git config user.email ych1314520@users.noreply.github.com
+          git add -A README.md
+          git commit -m "移除 glass.html 网页与 README 入口（改做 Kotlin 液态玻璃源码）"
+          git push
