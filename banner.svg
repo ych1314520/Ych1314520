@@ -1,58 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" fill="none" role="img" aria-label="ych1314520 banner">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" fill="none" role="img" aria-label="ych1314520">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="880" y2="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#080b12"/>
-      <stop offset="0.55" stop-color="#111a2e"/>
-      <stop offset="1" stop-color="#080b12"/>
+      <stop offset="0" stop-color="#05070d"/>
+      <stop offset="0.55" stop-color="#0f1728"/>
+      <stop offset="1" stop-color="#05070d"/>
     </linearGradient>
 
-    <linearGradient id="rb" x1="0" y1="0" x2="1760" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="rb" x1="0" y1="0" x2="760" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ff4d5e"/>
-      <stop offset="0.0714" stop-color="#ff9f4d"/>
-      <stop offset="0.1429" stop-color="#ffe14d"/>
-      <stop offset="0.2143" stop-color="#6bffa8"/>
-      <stop offset="0.2857" stop-color="#4dd2ff"/>
-      <stop offset="0.3571" stop-color="#6b8bff"/>
-      <stop offset="0.4286" stop-color="#c46bff"/>
-      <stop offset="0.5" stop-color="#ff4d5e"/>
-      <stop offset="0.5714" stop-color="#ff9f4d"/>
-      <stop offset="0.6429" stop-color="#ffe14d"/>
-      <stop offset="0.7143" stop-color="#6bffa8"/>
-      <stop offset="0.7857" stop-color="#4dd2ff"/>
-      <stop offset="0.8571" stop-color="#6b8bff"/>
-      <stop offset="0.9286" stop-color="#c46bff"/>
+      <stop offset="0.14" stop-color="#ff9f4d"/>
+      <stop offset="0.29" stop-color="#ffe14d"/>
+      <stop offset="0.43" stop-color="#6bffa8"/>
+      <stop offset="0.57" stop-color="#4dd2ff"/>
+      <stop offset="0.71" stop-color="#6b8bff"/>
+      <stop offset="0.86" stop-color="#c46bff"/>
       <stop offset="1" stop-color="#ff4d5e"/>
-      <animateTransform attributeName="gradientTransform" type="translate" values="0 0;-880 0" dur="6.5s" repeatCount="indefinite"/>
-    </linearGradient>
-
-    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
 
     <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#3b6bff" stop-opacity="0.55"/>
+      <stop offset="0" stop-color="#3b6bff" stop-opacity="0.5"/>
       <stop offset="1" stop-color="#3b6bff" stop-opacity="0"/>
     </radialGradient>
 
+    <radialGradient id="blast" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffdf2" stop-opacity="1"/>
+      <stop offset="0.4" stop-color="#ffd479" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ff5a2d" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
     <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="9"/>
     </filter>
 
-    <clipPath id="card">
-      <rect width="880" height="260" rx="16"/>
-    </clipPath>
+    <clipPath id="card"><rect width="880" height="260" rx="16"/></clipPath>
 
     <mask id="tm1" maskContentUnits="userSpaceOnUse">
       <rect x="64" y="140" width="0" height="46" fill="#ffffff">
-        <animate attributeName="width" values="0;716;716;0" keyTimes="0;0.6;0.98;1" dur="9s" repeatCount="indefinite"/>
+        <animate attributeName="width" from="0" to="716" dur="2.6s" begin="0.95s" fill="freeze"/>
       </rect>
     </mask>
-
     <mask id="tm2" maskContentUnits="userSpaceOnUse">
       <rect x="64" y="180" width="0" height="46" fill="#ffffff">
-        <animate attributeName="width" values="0;716;716;0" keyTimes="0;0.6;0.98;1" dur="9s" begin="1.4s" repeatCount="indefinite"/>
+        <animate attributeName="width" from="0" to="716" dur="2.7s" begin="1.25s" fill="freeze"/>
       </rect>
     </mask>
   </defs>
@@ -62,29 +54,209 @@
     <circle cx="742" cy="26" r="130" fill="url(#halo)"/>
     <circle cx="118" cy="238" r="110" fill="url(#halo)" opacity="0.7"/>
     <rect x="0.6" y="0.6" width="878.8" height="258.8" rx="15.4" fill="none" stroke="#243352" stroke-width="1.2"/>
-    <rect x="-260" y="-40" width="200" height="340" fill="url(#shine)" opacity="0.13">
-      <animate attributeName="x" values="-260;940" dur="6s" repeatCount="indefinite"/>
+
+    <g>
+    <path d="M706 -12 L678 40 L712 50 L682 112 L716 122 L688 184 L718 192 L694 248 L720 262" fill="none" stroke="#9dc8ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0" filter="url(#glow)">
+      <animate attributeName="opacity" values="0;0;1;0.1;1;0.15;0.85;0;0" keyTimes="0;0.04;0.08;0.11;0.15;0.2;0.26;0.36;1" dur="1.3s" begin="0.08s" fill="freeze"/>
+    </path>
+    <path d="M706 -12 L678 40 L712 50 L682 112 L716 122 L688 184 L718 192 L694 248 L720 262" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0.15;1;0.2;1;0;0" keyTimes="0;0.04;0.08;0.11;0.15;0.2;0.26;0.36;1" dur="1.3s" begin="0.08s" fill="freeze"/>
+    </path>
+    <path d="M282 -12 L258 46 L292 56 L264 120 L298 130 L270 194 L302 202 L280 262" fill="none" stroke="#9dc8ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0" filter="url(#glow)">
+      <animate attributeName="opacity" values="0;0;1;0.1;1;0.15;0.85;0;0" keyTimes="0;0.04;0.08;0.11;0.15;0.2;0.26;0.36;1" dur="1.3s" begin="0.08s" fill="freeze"/>
+    </path>
+    <path d="M282 -12 L258 46 L292 56 L264 120 L298 130 L270 194 L302 202 L280 262" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0.15;1;0.2;1;0;0" keyTimes="0;0.04;0.08;0.11;0.15;0.2;0.26;0.36;1" dur="1.3s" begin="0.08s" fill="freeze"/>
+    </path>
+    <path d="M470 -12 L452 34 L478 42 L458 92 L484 100 L466 150" fill="none" stroke="#9dc8ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0" filter="url(#glow)">
+      <animate attributeName="opacity" values="0;0;1;0.1;1;0.15;0.85;0;0" keyTimes="0;0.04;0.08;0.11;0.15;0.2;0.26;0.36;1" dur="1.3s" begin="0.08s" fill="freeze"/>
+    </path>
+    <path d="M470 -12 L452 34 L478 42 L458 92 L484 100 L466 150" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0.15;1;0.2;1;0;0" keyTimes="0;0.04;0.08;0.11;0.15;0.2;0.26;0.36;1" dur="1.3s" begin="0.08s" fill="freeze"/>
+    </path>
+    </g>
+
+    <rect width="880" height="260" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.72;0.05;0.5;0.02;0.3;0" keyTimes="0;0.04;0.07;0.11;0.15;0.2;0.26;0.34" dur="1.3s" begin="0.08s" fill="freeze"/>
+    </rect>
+
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;9 -6;-7 5;6 -4;-5 3;0 0;0 0" keyTimes="0;0.7;0.722;0.744;0.766;0.788;0.83;1" dur="6s" fill="freeze"/>
+
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;1" dur="0.35s" begin="0.2s" fill="freeze"/>
+        <text x="64" y="60" font-family="'SF Mono',Consolas,Menlo,monospace" font-size="12" letter-spacing="6" fill="#5d7395">W O R K S P A C E</text>
+        <text x="64" y="120" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="52" font-weight="800" letter-spacing="1" fill="url(#rb)" opacity="0.45" filter="url(#soft)">ych1314520</text>
+        <text x="64" y="120" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="52" font-weight="800" letter-spacing="1" fill="url(#rb)">ych1314520</text>
+      </g>
+
+      <g mask="url(#tm1)">
+        <text x="64" y="178" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="20" font-weight="600" fill="url(#rb)" textLength="716" lengthAdjust="spacingAndGlyphs">Python · JavaScript · TypeScript · Java · Kotlin · Swift · Dart</text>
+      </g>
+      <rect x="64" y="160" width="3" height="22" fill="#ffffff" opacity="0">
+        <animate attributeName="x" from="64" to="780" dur="2.6s" begin="0.95s" fill="freeze"/>
+        <animate attributeName="opacity" values="0.9;0.05;0.9" dur="0.42s" begin="0.95s" repeatCount="7"/>
+      </rect>
+
+      <g mask="url(#tm2)">
+        <text x="64" y="216" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="20" font-weight="600" fill="url(#rb)" textLength="716" lengthAdjust="spacingAndGlyphs">Go · Rust · C / C++ / C# · PHP · Ruby · Lua · Shell · SQL</text>
+      </g>
+      <rect x="64" y="198" width="3" height="22" fill="#ffffff" opacity="0">
+        <animate attributeName="x" from="64" to="780" dur="2.7s" begin="1.25s" fill="freeze"/>
+        <animate attributeName="opacity" values="0.9;0.05;0.9" dur="0.42s" begin="1.25s" repeatCount="7"/>
+      </rect>
+    </g>
+
+    <g transform="translate(440,132)">
+      <circle cx="0" cy="0" r="12" fill="url(#blast)" opacity="0">
+        <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.1;1" dur="0.6s" begin="4.2s" fill="freeze"/>
+        <animate attributeName="r" values="12;150" dur="0.6s" begin="4.2s" fill="freeze"/>
+      </circle>
+
+      <circle cx="0" cy="0" r="10" fill="none" stroke="#ffeab4" stroke-width="8" opacity="0">
+        <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.8s" begin="4.2s" fill="freeze"/>
+        <animate attributeName="r" values="10;600" dur="0.8s" begin="4.2s" fill="freeze"/>
+        <animate attributeName="stroke-width" values="8;0.5" dur="0.8s" begin="4.2s" fill="freeze"/>
+      </circle>
+      <circle cx="0" cy="0" r="10" fill="none" stroke="#7fb2ff" stroke-width="5" opacity="0">
+        <animate attributeName="opacity" values="0;0.85;0" keyTimes="0;0.04;1" dur="0.9s" begin="4.33s" fill="freeze"/>
+        <animate attributeName="r" values="10;700" dur="0.9s" begin="4.33s" fill="freeze"/>
+        <animate attributeName="stroke-width" values="5;0.4" dur="0.9s" begin="4.33s" fill="freeze"/>
+      </circle>
+
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.06;1" dur="0.65s" begin="4.2s" fill="freeze"/>
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="0.12;1.8" dur="0.65s" begin="4.2s" fill="freeze"/>
+        <line x1="0" y1="0" x2="211.7" y2="37.3" stroke="#fff8e2" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="129.9" y2="75.0" stroke="#fff8e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="138.2" y2="164.7" stroke="#fff8e2" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="51.3" y2="141.0" stroke="#fff8e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="0.0" y2="215.0" stroke="#fff8e2" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-51.3" y2="141.0" stroke="#fff8e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-138.2" y2="164.7" stroke="#fff8e2" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-129.9" y2="75.0" stroke="#fff8e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-211.7" y2="37.3" stroke="#fff8e2" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-147.7" y2="-26.0" stroke="#fff8e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-186.2" y2="-107.5" stroke="#fff8e2" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-96.4" y2="-114.9" stroke="#fff8e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-73.5" y2="-202.0" stroke="#fff8e2" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-0.0" y2="-150.0" stroke="#fff8e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="73.5" y2="-202.0" stroke="#fff8e2" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="96.4" y2="-114.9" stroke="#fff8e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="186.2" y2="-107.5" stroke="#fff8e2" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="147.7" y2="-26.0" stroke="#fff8e2" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+      </g>
+
+    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.6s" begin="4.2s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;180.0 0.0" dur="0.6s" begin="4.2s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.7s" begin="4.225s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;221.4 54.6" dur="0.7s" begin="4.225s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.8s" begin="4.25s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;244.4 128.3" dur="0.8s" begin="4.25s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.9s" begin="4.275s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;242.5 214.9" dur="0.9s" begin="4.275s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.6s" begin="4.3s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;211.2 306.2" dur="0.6s" begin="4.3s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.7s" begin="4.325s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;63.8 168.3" dur="0.7s" begin="4.325s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.8s" begin="4.2s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;27.4 226.3" dur="0.8s" begin="4.2s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.9s" begin="4.225s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-33.4 274.0" dur="0.9s" begin="4.225s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.6s" begin="4.25s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-115.1 302.9" dur="0.6s" begin="4.25s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.7s" begin="4.275s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-211.5 306.0" dur="0.7s" begin="4.275s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.8s" begin="4.3s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-134.8 119.3" dur="0.8s" begin="4.3s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.9s" begin="4.325s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-202.0 105.8" dur="0.9s" begin="4.325s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.6s" begin="4.2s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-268.0 65.8" dur="0.6s" begin="4.2s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.7s" begin="4.225s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-324.0 -0.3" dur="0.7s" begin="4.225s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.8s" begin="4.25s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-361.1 -89.4" dur="0.8s" begin="4.25s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.9s" begin="4.275s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-159.3 -83.8" dur="0.9s" begin="4.275s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.6s" begin="4.3s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-170.5 -151.4" dur="0.6s" begin="4.3s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.7s" begin="4.325s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-156.5 -227.3" dur="0.7s" begin="4.325s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.8s" begin="4.2s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-114.5 -303.1" dur="0.8s" begin="4.2s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.9s" begin="4.225s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-44.4 -369.3" dur="0.9s" begin="4.225s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.6s" begin="4.25s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;21.9 -178.7" dur="0.6s" begin="4.25s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.7s" begin="4.275s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;81.2 -213.1" dur="0.7s" begin="4.275s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.8s" begin="4.3s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;157.1 -226.9" dur="0.8s" begin="4.3s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.9s" begin="4.325s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;242.8 -214.5" dur="0.9s" begin="4.325s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.6s" begin="4.2s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;329.7 -172.3" dur="0.6s" begin="4.2s" fill="freeze"/>
+    </circle>
+    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.04;1" dur="0.7s" begin="4.225s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;174.8 -42.8" dur="0.7s" begin="4.225s" fill="freeze"/>
+    </circle>
+    </g>
+
+    <rect width="880" height="260" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;0.9;0.25;0" keyTimes="0;0.05;0.18;1" dur="0.55s" begin="4.2s" fill="freeze"/>
     </rect>
   </g>
-
-  <text x="64" y="60" font-family="'SF Mono',Consolas,Menlo,monospace" font-size="12" letter-spacing="6" fill="#5d7395">W O R K S P A C E</text>
-
-  <text x="64" y="120" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="52" font-weight="800" letter-spacing="1" fill="url(#rb)" opacity="0.5" filter="url(#soft)">ych1314520</text>
-  <text x="64" y="120" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="52" font-weight="800" letter-spacing="1" fill="url(#rb)">ych1314520</text>
-
-  <g mask="url(#tm1)">
-    <text x="64" y="178" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="20" font-weight="600" fill="url(#rb)" textLength="716" lengthAdjust="spacingAndGlyphs">Python · JavaScript · TypeScript · Java · Kotlin · Swift · Dart</text>
-  </g>
-  <rect x="64" y="160" width="3" height="22" fill="#ffffff" opacity="0.85">
-    <animate attributeName="x" values="64;780;780;64" keyTimes="0;0.6;0.98;1" dur="9s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.85;0;0.85" dur="0.9s" repeatCount="indefinite"/>
-  </rect>
-
-  <g mask="url(#tm2)">
-    <text x="64" y="216" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="20" font-weight="600" fill="url(#rb)" textLength="716" lengthAdjust="spacingAndGlyphs">Go · Rust · C / C++ / C# · PHP · Ruby · Lua · Shell · SQL</text>
-  </g>
-  <rect x="64" y="198" width="3" height="22" fill="#ffffff" opacity="0.85">
-    <animate attributeName="x" values="64;780;780;64" keyTimes="0;0.6;0.98;1" dur="9s" begin="1.4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.85;0;0.85" dur="0.9s" begin="0.45s" repeatCount="indefinite"/>
-  </rect>
 </svg>
