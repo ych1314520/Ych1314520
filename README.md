@@ -15,6 +15,28 @@
 | [`rjyz/`](https://ych1314520.github.io/Ych1314520/rjyz/) | 滑块行为校验页：拖到最右侧、松手转圈判定、给出风险分与票据 |
 | `Py.html` / `push.html` / `ucunn.html` | 零散的小页面 |
 | `bfq.html` / `eixnd.html` / `js杨.html` / `一.html` | 较早的实验页面 |
+| [iOS 26 图标包（APK）](https://github.com/ych1314520/Ych1314520/releases/download/v1.0/ios.26.Android.APK) | Android 图标包，31.1 MB：iOS 26 液态玻璃 / 圆角 squircle 风格，覆盖常用 App；配 Nova、Lawnchair 等启动器用 |
+
+## iOS 26 风格图标包（Android 版 v1.0）
+
+把 iOS 26 那套液态玻璃 + 圆角方块（squircle）的观感搬到 Android 桌面。它是**图标包 APK**，不是普通 App，要在支持第三方图标包的启动器里启用才会生效。
+
+**下载**：[ios.26.Android.APK](https://github.com/ych1314520/Ych1314520/releases/download/v1.0/ios.26.Android.APK)　31.1 MB　（与 [Releases v1.0](https://github.com/ych1314520/Ych1314520/releases/tag/v1.0) 里的附件是同一个文件）
+
+**怎么用**
+
+1. 先装一个支持第三方图标包的启动器：Nova、Lawnchair、Niagara、Smart Launcher、Action、ADW、Apex 都可以；三星 One UI、OPPO ColorOS、OnePlus Launcher 也能识别，部分机型需要手动指定
+2. 装这个 APK（系统提示「未知来源」时允许一次）
+3. 打开启动器设置 → 外观 / 图标包 → 选「iOS 26」
+4. 没马上生效就重启一次启动器
+
+**说明**
+
+- 要求 Android 8.0 及以上，具体最低版本以 APK 清单为准
+- 个人折腾用，不上架应用商店，不商用、不倒卖
+- 图标涉及第三方品牌，如侵权请联系下架
+- 图标数量和具体覆盖了哪些 App，release 说明里没写，仓库里也没有清单，我这边无法确认
+
 
 ## 编程语言
 
