@@ -1,0 +1,30 @@
+name: import-rjyz
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download page
+        run: |
+          curl -L --retry 3 --retry-delay 2 -o rjyz.html "https://aka.doubaocdn.com/s/O2NfgjZAd6"
+          ls -l rjyz.html
+          head -c 120 rjyz.html
+
+      - name: Commit and clean up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rjyz.html
+          git rm -f .github/workflows/import-rjyz.yml
+          git commit -m "feat: 添加 rjyz.html"
+          git push
