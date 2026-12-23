@@ -14,84 +14,84 @@
       <stop offset="0" stop-color="#fffdf2" stop-opacity="1"/><stop offset="0.4" stop-color="#ffd479" stop-opacity="0.9"/>
       <stop offset="1" stop-color="#ff5a2d" stop-opacity="0"/>
     </radialGradient>
-    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="6"/></filter>
-    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+    
+    
     <clipPath id="card"><rect width="880" height="260" rx="16"/></clipPath>
-    <mask id="m0" maskContentUnits="userSpaceOnUse">
+    <clipPath id="m0">
       <rect x="368.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;144.0;144.0" keyTimes="0.0;0.0002;0.0333;0.0438;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m1" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m1">
       <rect x="320.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;240.0;240.0" keyTimes="0.0;0.0002;0.0938;0.1042;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m2" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m2">
       <rect x="320.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;240.0;240.0" keyTimes="0.0;0.0002;0.1542;0.1646;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m3" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m3">
       <rect x="392.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;96.0;96.0" keyTimes="0.0;0.0002;0.2146;0.225;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m4" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m4">
       <rect x="368.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;144.0;144.0" keyTimes="0.0;0.0002;0.275;0.2854;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m5" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m5">
       <rect x="380.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;120.0;120.0" keyTimes="0.0;0.0002;0.3354;0.3458;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m6" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m6">
       <rect x="392.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;96.0;96.0" keyTimes="0.0;0.0002;0.3958;0.4062;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m7" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m7">
       <rect x="416.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;48.0;48.0" keyTimes="0.0;0.0002;0.4563;0.4667;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m8" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m8">
       <rect x="392.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;96.0;96.0" keyTimes="0.0;0.0002;0.5167;0.5271;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m9" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m9">
       <rect x="296.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;288.0;288.0" keyTimes="0.0;0.0002;0.5771;0.5875;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m10" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m10">
       <rect x="404.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;72.0;72.0" keyTimes="0.0;0.0002;0.6375;0.6479;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m11" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m11">
       <rect x="392.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;96.0;96.0" keyTimes="0.0;0.0002;0.6979;0.7083;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m12" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m12">
       <rect x="404.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;72.0;72.0" keyTimes="0.0;0.0002;0.7583;0.7687;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m13" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m13">
       <rect x="380.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;120.0;120.0" keyTimes="0.0;0.0002;0.8187;0.8292;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
-    <mask id="m14" maskContentUnits="userSpaceOnUse">
+    </clipPath>
+    <clipPath id="m14">
       <rect x="404.0" y="150" width="0" height="64" fill="#ffffff">
         <animate attributeName="width" values="0;0;0;72.0;72.0" keyTimes="0.0;0.0002;0.8792;0.8896;1.0" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-    </mask>
+    </clipPath>
   </defs>
 
   <g clip-path="url(#card)">
@@ -101,20 +101,38 @@
     <rect x="0.6" y="0.6" width="878.8" height="258.8" rx="15.4" fill="none" stroke="#243352" stroke-width="1.2"/>
 
     <g>
-    <path d="M706 -12 L678 40 L712 50 L682 112 L716 122 L688 184 L718 192 L694 248 L720 262" fill="none" stroke="#9dc8ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0" filter="url(#glow)">
+    <path d="M706 -12 L678 40 L712 50 L682 112 L716 122 L688 184 L718 192 L694 248 L720 262" fill="none" stroke="#9dc8ff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.22;0.022;0.22;0.022;0.176;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
+    </path>
+    <path d="M706 -12 L678 40 L712 50 L682 112 L716 122 L688 184 L718 192 L694 248 L720 262" fill="none" stroke="#9dc8ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0.1;1;0.1;0.8;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
+    </path>
+    <path d="M706 -12 L678 40 L712 50 L682 112 L716 122 L688 184 L718 192 L694 248 L720 262" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.22;0.022;0.22;0.022;0.176;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
     </path>
     <path d="M706 -12 L678 40 L712 50 L682 112 L716 122 L688 184 L718 192 L694 248 L720 262" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0.1;1;0.1;0.8;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
     </path>
-    <path d="M282 -12 L258 46 L292 56 L264 120 L298 130 L270 194 L302 202 L280 262" fill="none" stroke="#9dc8ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0" filter="url(#glow)">
+    <path d="M282 -12 L258 46 L292 56 L264 120 L298 130 L270 194 L302 202 L280 262" fill="none" stroke="#9dc8ff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.22;0.022;0.22;0.022;0.176;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
+    </path>
+    <path d="M282 -12 L258 46 L292 56 L264 120 L298 130 L270 194 L302 202 L280 262" fill="none" stroke="#9dc8ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0.1;1;0.1;0.8;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
+    </path>
+    <path d="M282 -12 L258 46 L292 56 L264 120 L298 130 L270 194 L302 202 L280 262" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.22;0.022;0.22;0.022;0.176;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
     </path>
     <path d="M282 -12 L258 46 L292 56 L264 120 L298 130 L270 194 L302 202 L280 262" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0.1;1;0.1;0.8;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
     </path>
-    <path d="M470 -12 L452 34 L478 42 L458 92 L484 100 L466 150" fill="none" stroke="#9dc8ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0" filter="url(#glow)">
+    <path d="M470 -12 L452 34 L478 42 L458 92 L484 100 L466 150" fill="none" stroke="#9dc8ff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.22;0.022;0.22;0.022;0.176;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
+    </path>
+    <path d="M470 -12 L452 34 L478 42 L458 92 L484 100 L466 150" fill="none" stroke="#9dc8ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0.1;1;0.1;0.8;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
+    </path>
+    <path d="M470 -12 L452 34 L478 42 L458 92 L484 100 L466 150" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.22;0.022;0.22;0.022;0.176;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
     </path>
     <path d="M470 -12 L452 34 L478 42 L458 92 L484 100 L466 150" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0.1;1;0.1;0.8;0;0;0" keyTimes="0.0;0.0021;0.0054;0.0083;0.0113;0.0146;0.0192;0.0242;0.0292;1.0" dur="48.0s" repeatCount="indefinite"/>
@@ -130,139 +148,123 @@
       <g opacity="0">
         <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0;0.0062;0.0146;0.9708;0.9875;1.0" dur="48.0s" repeatCount="indefinite"/>
         <text x="64" y="62" font-family="'SF Mono',Consolas,Menlo,monospace" font-size="12" letter-spacing="6" fill="#5d7395">W O R K S P A C E</text>
-        <text x="64" y="118" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="46" font-weight="800" letter-spacing="1" fill="url(#rb)" opacity="0.4" filter="url(#soft)">ych1314520</text>
         <text x="64" y="118" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="46" font-weight="800" letter-spacing="1" fill="url(#rb)">ych1314520</text>
       </g>
-      <g mask="url(#m0)">
+      <g clip-path="url(#m0)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.075;0.0802;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="368.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ff5d6c" opacity="0.55" filter="url(#soft)">Python</text>
-        <text x="368.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ff5d6c" textLength="144.0" lengthAdjust="spacingAndGlyphs">Python</text>
+        <text x="368.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ff5d6c" stroke="#ff5d6c" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="144.0" lengthAdjust="spacingAndGlyphs">Python</text>
       </g>
       <rect x="368.0" y="164" width="3" height="44" fill="#ff5d6c" opacity="0">
         <animate attributeName="x" values="368.0;368.0;368.0;512.0;512.0" keyTimes="0.0;0.0002;0.0333;0.0438;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.0333 ;0.0371 ;0.0409 ;0.0438 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m1)">
+      <g clip-path="url(#m1)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.1354;0.1406;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="320.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffa14d" opacity="0.55" filter="url(#soft)">JavaScript</text>
-        <text x="320.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffa14d" textLength="240.0" lengthAdjust="spacingAndGlyphs">JavaScript</text>
+        <text x="320.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffa14d" stroke="#ffa14d" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="240.0" lengthAdjust="spacingAndGlyphs">JavaScript</text>
       </g>
       <rect x="320.0" y="164" width="3" height="44" fill="#ffa14d" opacity="0">
         <animate attributeName="x" values="320.0;320.0;320.0;560.0;560.0" keyTimes="0.0;0.0002;0.0938;0.1042;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.0938 ;0.0975 ;0.1012 ;0.1042 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m2)">
+      <g clip-path="url(#m2)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.1958;0.201;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="320.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffd93d" opacity="0.55" filter="url(#soft)">TypeScript</text>
-        <text x="320.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffd93d" textLength="240.0" lengthAdjust="spacingAndGlyphs">TypeScript</text>
+        <text x="320.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffd93d" stroke="#ffd93d" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="240.0" lengthAdjust="spacingAndGlyphs">TypeScript</text>
       </g>
       <rect x="320.0" y="164" width="3" height="44" fill="#ffd93d" opacity="0">
         <animate attributeName="x" values="320.0;320.0;320.0;560.0;560.0" keyTimes="0.0;0.0002;0.1542;0.1646;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.1542 ;0.1579 ;0.1616 ;0.1646 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m3)">
+      <g clip-path="url(#m3)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.2562;0.2615;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#5df2a3" opacity="0.55" filter="url(#soft)">Java</text>
-        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#5df2a3" textLength="96.0" lengthAdjust="spacingAndGlyphs">Java</text>
+        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#5df2a3" stroke="#5df2a3" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="96.0" lengthAdjust="spacingAndGlyphs">Java</text>
       </g>
       <rect x="392.0" y="164" width="3" height="44" fill="#5df2a3" opacity="0">
         <animate attributeName="x" values="392.0;392.0;392.0;488.0;488.0" keyTimes="0.0;0.0002;0.2146;0.225;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.2146 ;0.2183 ;0.222 ;0.225 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m4)">
+      <g clip-path="url(#m4)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.3167;0.3219;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="368.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#4dd2ff" opacity="0.55" filter="url(#soft)">Kotlin</text>
-        <text x="368.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#4dd2ff" textLength="144.0" lengthAdjust="spacingAndGlyphs">Kotlin</text>
+        <text x="368.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#4dd2ff" stroke="#4dd2ff" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="144.0" lengthAdjust="spacingAndGlyphs">Kotlin</text>
       </g>
       <rect x="368.0" y="164" width="3" height="44" fill="#4dd2ff" opacity="0">
         <animate attributeName="x" values="368.0;368.0;368.0;512.0;512.0" keyTimes="0.0;0.0002;0.275;0.2854;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.275 ;0.2787 ;0.2824 ;0.2854 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m5)">
+      <g clip-path="url(#m5)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.3771;0.3823;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="380.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#8b8bff" opacity="0.55" filter="url(#soft)">Swift</text>
-        <text x="380.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#8b8bff" textLength="120.0" lengthAdjust="spacingAndGlyphs">Swift</text>
+        <text x="380.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#8b8bff" stroke="#8b8bff" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="120.0" lengthAdjust="spacingAndGlyphs">Swift</text>
       </g>
       <rect x="380.0" y="164" width="3" height="44" fill="#8b8bff" opacity="0">
         <animate attributeName="x" values="380.0;380.0;380.0;500.0;500.0" keyTimes="0.0;0.0002;0.3354;0.3458;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.3354 ;0.3392 ;0.343 ;0.3458 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m6)">
+      <g clip-path="url(#m6)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.4375;0.4427;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#d48bff" opacity="0.55" filter="url(#soft)">Dart</text>
-        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#d48bff" textLength="96.0" lengthAdjust="spacingAndGlyphs">Dart</text>
+        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#d48bff" stroke="#d48bff" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="96.0" lengthAdjust="spacingAndGlyphs">Dart</text>
       </g>
       <rect x="392.0" y="164" width="3" height="44" fill="#d48bff" opacity="0">
         <animate attributeName="x" values="392.0;392.0;392.0;488.0;488.0" keyTimes="0.0;0.0002;0.3958;0.4062;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.3958 ;0.3996 ;0.4034 ;0.4062 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m7)">
+      <g clip-path="url(#m7)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.4979;0.5031;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="416.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ff6bd6" opacity="0.55" filter="url(#soft)">Go</text>
-        <text x="416.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ff6bd6" textLength="48.0" lengthAdjust="spacingAndGlyphs">Go</text>
+        <text x="416.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ff6bd6" stroke="#ff6bd6" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="48.0" lengthAdjust="spacingAndGlyphs">Go</text>
       </g>
       <rect x="416.0" y="164" width="3" height="44" fill="#ff6bd6" opacity="0">
         <animate attributeName="x" values="416.0;416.0;416.0;464.0;464.0" keyTimes="0.0;0.0002;0.4563;0.4667;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.4563 ;0.46 ;0.4637 ;0.4667 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m8)">
+      <g clip-path="url(#m8)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.5583;0.5635;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ff5d6c" opacity="0.55" filter="url(#soft)">Rust</text>
-        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ff5d6c" textLength="96.0" lengthAdjust="spacingAndGlyphs">Rust</text>
+        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ff5d6c" stroke="#ff5d6c" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="96.0" lengthAdjust="spacingAndGlyphs">Rust</text>
       </g>
       <rect x="392.0" y="164" width="3" height="44" fill="#ff5d6c" opacity="0">
         <animate attributeName="x" values="392.0;392.0;392.0;488.0;488.0" keyTimes="0.0;0.0002;0.5167;0.5271;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.5167 ;0.5204 ;0.5241 ;0.5271 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m9)">
+      <g clip-path="url(#m9)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.6188;0.624;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="296.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffa14d" opacity="0.55" filter="url(#soft)">C / C++ / C#</text>
-        <text x="296.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffa14d" textLength="288.0" lengthAdjust="spacingAndGlyphs">C / C++ / C#</text>
+        <text x="296.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffa14d" stroke="#ffa14d" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="288.0" lengthAdjust="spacingAndGlyphs">C / C++ / C#</text>
       </g>
       <rect x="296.0" y="164" width="3" height="44" fill="#ffa14d" opacity="0">
         <animate attributeName="x" values="296.0;296.0;296.0;584.0;584.0" keyTimes="0.0;0.0002;0.5771;0.5875;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.5771 ;0.5808 ;0.5845 ;0.5875 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m10)">
+      <g clip-path="url(#m10)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.6792;0.6844;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="404.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffd93d" opacity="0.55" filter="url(#soft)">PHP</text>
-        <text x="404.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffd93d" textLength="72.0" lengthAdjust="spacingAndGlyphs">PHP</text>
+        <text x="404.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#ffd93d" stroke="#ffd93d" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="72.0" lengthAdjust="spacingAndGlyphs">PHP</text>
       </g>
       <rect x="404.0" y="164" width="3" height="44" fill="#ffd93d" opacity="0">
         <animate attributeName="x" values="404.0;404.0;404.0;476.0;476.0" keyTimes="0.0;0.0002;0.6375;0.6479;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.6375 ;0.6412 ;0.6449 ;0.6479 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m11)">
+      <g clip-path="url(#m11)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.7396;0.7448;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#5df2a3" opacity="0.55" filter="url(#soft)">Ruby</text>
-        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#5df2a3" textLength="96.0" lengthAdjust="spacingAndGlyphs">Ruby</text>
+        <text x="392.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#5df2a3" stroke="#5df2a3" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="96.0" lengthAdjust="spacingAndGlyphs">Ruby</text>
       </g>
       <rect x="392.0" y="164" width="3" height="44" fill="#5df2a3" opacity="0">
         <animate attributeName="x" values="392.0;392.0;392.0;488.0;488.0" keyTimes="0.0;0.0002;0.6979;0.7083;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.6979 ;0.7017 ;0.7055 ;0.7083 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m12)">
+      <g clip-path="url(#m12)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.8;0.8052;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="404.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#4dd2ff" opacity="0.55" filter="url(#soft)">Lua</text>
-        <text x="404.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#4dd2ff" textLength="72.0" lengthAdjust="spacingAndGlyphs">Lua</text>
+        <text x="404.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#4dd2ff" stroke="#4dd2ff" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="72.0" lengthAdjust="spacingAndGlyphs">Lua</text>
       </g>
       <rect x="404.0" y="164" width="3" height="44" fill="#4dd2ff" opacity="0">
         <animate attributeName="x" values="404.0;404.0;404.0;476.0;476.0" keyTimes="0.0;0.0002;0.7583;0.7687;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.7583 ;0.7621 ;0.7659 ;0.7687 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m13)">
+      <g clip-path="url(#m13)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.8604;0.8656;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="380.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#8b8bff" opacity="0.55" filter="url(#soft)">Shell</text>
-        <text x="380.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#8b8bff" textLength="120.0" lengthAdjust="spacingAndGlyphs">Shell</text>
+        <text x="380.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#8b8bff" stroke="#8b8bff" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="120.0" lengthAdjust="spacingAndGlyphs">Shell</text>
       </g>
       <rect x="380.0" y="164" width="3" height="44" fill="#8b8bff" opacity="0">
         <animate attributeName="x" values="380.0;380.0;380.0;500.0;500.0" keyTimes="0.0;0.0002;0.8187;0.8292;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0 ;0.98 ;0.05 ;0.98 ;0 ;0" keyTimes="0.0 ;0.8187 ;0.8225 ;0.8263 ;0.8292 ;1.0" calcMode="discrete" dur="48.0s" repeatCount="indefinite"/>
       </rect>
-      <g mask="url(#m14)">
+      <g clip-path="url(#m14)">
         <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0.0;0.0002;0.9208;0.926;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <text x="404.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#d48bff" opacity="0.55" filter="url(#soft)">SQL</text>
-        <text x="404.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#d48bff" textLength="72.0" lengthAdjust="spacingAndGlyphs">SQL</text>
+        <text x="404.0" y="202" font-family="'DejaVu Sans Mono','Liberation Mono','Courier New',monospace" font-size="40" font-weight="700" fill="#d48bff" stroke="#d48bff" stroke-width="9" stroke-opacity="0.20" stroke-linejoin="round" stroke-linecap="round" textLength="72.0" lengthAdjust="spacingAndGlyphs">SQL</text>
       </g>
       <rect x="404.0" y="164" width="3" height="44" fill="#d48bff" opacity="0">
         <animate attributeName="x" values="404.0;404.0;404.0;476.0;476.0" keyTimes="0.0;0.0002;0.8792;0.8896;1.0" dur="48.0s" repeatCount="indefinite"/>
@@ -275,11 +277,7 @@
         <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9302;0.9312;0.9433;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="r" values="12;12;150;150" keyTimes="0.0;0.9302;0.9433;1.0" dur="48.0s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="0" cy="0" r="10" fill="none" stroke="#ffeab4" stroke-width="8" opacity="0">
-        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9302;0.9308;0.9475;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <animate attributeName="r" values="10;10;600;600" keyTimes="0.0;0.9302;0.9475;1.0" dur="48.0s" repeatCount="indefinite"/>
-        <animate attributeName="stroke-width" values="8;8;0.5;0.5" keyTimes="0.0;0.9302;0.9475;1.0" dur="48.0s" repeatCount="indefinite"/>
-      </circle>
+      
       <circle cx="0" cy="0" r="10" fill="none" stroke="#7fb2ff" stroke-width="5" opacity="0">
         <animate attributeName="opacity" values="0;0;0.8;0;0" keyTimes="0.0;0.9329;0.9335;0.9521;1.0" dur="48.0s" repeatCount="indefinite"/>
         <animate attributeName="r" values="10;10;700;700" keyTimes="0.0;0.9329;0.9521;1.0" dur="48.0s" repeatCount="indefinite"/>
@@ -309,106 +307,67 @@
         <line x1="0" y1="0" x2="147.7" y2="-26.0" stroke="#fff8e2" stroke-width="1.5" stroke-linecap="round"/>
         </g>
       </g>
-    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9302;0.931;0.9427;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;180.0 0.0;180.0 0.0" keyTimes="0.0;0.9302;0.9427;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9307;0.9316;0.9453;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;221.4 54.6;221.4 54.6" keyTimes="0.0;0.9307;0.9453;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9312;0.9321;0.9479;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;244.4 128.3;244.4 128.3" keyTimes="0.0;0.9312;0.9479;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9318;0.9326;0.9505;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;242.5 214.9;242.5 214.9" keyTimes="0.0;0.9318;0.9505;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9323;0.9331;0.9448;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;211.2 306.2;211.2 306.2" keyTimes="0.0;0.9323;0.9448;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9328;0.9336;0.9474;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;63.8 168.3;63.8 168.3" keyTimes="0.0;0.9328;0.9474;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9302;0.931;0.9469;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;27.4 226.3;27.4 226.3" keyTimes="0.0;0.9302;0.9469;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9307;0.9316;0.9495;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-33.4 274.0;-33.4 274.0" keyTimes="0.0;0.9307;0.9495;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9312;0.9321;0.9437;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-115.1 302.9;-115.1 302.9" keyTimes="0.0;0.9312;0.9437;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9318;0.9326;0.9464;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-211.5 306.0;-211.5 306.0" keyTimes="0.0;0.9318;0.9464;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9323;0.9331;0.949;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-134.8 119.3;-134.8 119.3" keyTimes="0.0;0.9323;0.949;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9328;0.9336;0.9516;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-202.0 105.8;-202.0 105.8" keyTimes="0.0;0.9328;0.9516;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9302;0.931;0.9427;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-268.0 65.8;-268.0 65.8" keyTimes="0.0;0.9302;0.9427;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9307;0.9316;0.9453;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-324.0 -0.3;-324.0 -0.3" keyTimes="0.0;0.9307;0.9453;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9312;0.9321;0.9479;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-361.1 -89.4;-361.1 -89.4" keyTimes="0.0;0.9312;0.9479;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9318;0.9326;0.9505;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-159.3 -83.8;-159.3 -83.8" keyTimes="0.0;0.9318;0.9505;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9323;0.9331;0.9448;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-170.5 -151.4;-170.5 -151.4" keyTimes="0.0;0.9323;0.9448;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9328;0.9336;0.9474;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-156.5 -227.3;-156.5 -227.3" keyTimes="0.0;0.9328;0.9474;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9302;0.931;0.9469;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-114.5 -303.1;-114.5 -303.1" keyTimes="0.0;0.9302;0.9469;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9307;0.9316;0.9495;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-44.4 -369.3;-44.4 -369.3" keyTimes="0.0;0.9307;0.9495;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9312;0.9321;0.9437;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;21.9 -178.7;21.9 -178.7" keyTimes="0.0;0.9312;0.9437;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9318;0.9326;0.9464;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;81.2 -213.1;81.2 -213.1" keyTimes="0.0;0.9318;0.9464;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9323;0.9331;0.949;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;157.1 -226.9;157.1 -226.9" keyTimes="0.0;0.9323;0.949;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="3.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9328;0.9336;0.9516;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;242.8 -214.5;242.8 -214.5" keyTimes="0.0;0.9328;0.9516;1.0" dur="48.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="1.9" fill="#ffffff" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9302;0.931;0.9427;1.0" dur="48.0s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;329.7 -172.3;329.7 -172.3" keyTimes="0.0;0.9302;0.9427;1.0" dur="48.0s" repeatCount="indefinite"/>
-    </circle>
+    
     <circle cx="0" cy="0" r="2.9" fill="#ffffff" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0.0;0.9307;0.9316;0.9453;1.0" dur="48.0s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;0 0;174.8 -42.8;174.8 -42.8" keyTimes="0.0;0.9307;0.9453;1.0" dur="48.0s" repeatCount="indefinite"/>
