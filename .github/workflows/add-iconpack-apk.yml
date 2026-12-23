@@ -1,0 +1,21 @@
+name: add-iconpack-apk
+on:
+  push:
+    paths:
+      - '.github/workflows/add-iconpack-apk.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL "https://aka.doubaocdn.com/s/VoykEdcHcJ" -o ios26.Android.APK
+      - run: ls -l ios26.Android.APK && sha256sum ios26.Android.APK
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ios26.Android.APK
+          git rm -q .github/workflows/add-iconpack-apk.yml
+          git commit -m "add: ios26.Android.APK（Pages 永久直链）"
+          git push
