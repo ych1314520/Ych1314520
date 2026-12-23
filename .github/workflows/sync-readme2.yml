@@ -1,0 +1,20 @@
+name: sync-readme2
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-readme2.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL "https://aka.doubaocdn.com/s/sEw2VvLjDV" -o README.md
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git rm -q .github/workflows/sync-readme2.yml
+          git commit -m "README: 校正图标包参数（minSdk 23、iOS26、1010 图/1318 应用）"
+          git push
