@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" fill="none" role="img" aria-label="ych1314520 banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="880" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#080b12"/>
+      <stop offset="0.55" stop-color="#111a2e"/>
+      <stop offset="1" stop-color="#080b12"/>
+    </linearGradient>
+
+    <linearGradient id="rb" x1="0" y1="0" x2="1760" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff4d5e"/>
+      <stop offset="0.0714" stop-color="#ff9f4d"/>
+      <stop offset="0.1429" stop-color="#ffe14d"/>
+      <stop offset="0.2143" stop-color="#6bffa8"/>
+      <stop offset="0.2857" stop-color="#4dd2ff"/>
+      <stop offset="0.3571" stop-color="#6b8bff"/>
+      <stop offset="0.4286" stop-color="#c46bff"/>
+      <stop offset="0.5" stop-color="#ff4d5e"/>
+      <stop offset="0.5714" stop-color="#ff9f4d"/>
+      <stop offset="0.6429" stop-color="#ffe14d"/>
+      <stop offset="0.7143" stop-color="#6bffa8"/>
+      <stop offset="0.7857" stop-color="#4dd2ff"/>
+      <stop offset="0.8571" stop-color="#6b8bff"/>
+      <stop offset="0.9286" stop-color="#c46bff"/>
+      <stop offset="1" stop-color="#ff4d5e"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="0 0;-880 0" dur="6.5s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b6bff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3b6bff" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+
+    <clipPath id="card">
+      <rect width="880" height="260" rx="16"/>
+    </clipPath>
+
+    <mask id="tm1" maskContentUnits="userSpaceOnUse">
+      <rect x="64" y="140" width="0" height="46" fill="#ffffff">
+        <animate attributeName="width" values="0;752;752;0" keyTimes="0;0.6;0.98;1" dur="9s" repeatCount="indefinite"/>
+      </rect>
+    </mask>
+
+    <mask id="tm2" maskContentUnits="userSpaceOnUse">
+      <rect x="64" y="180" width="0" height="46" fill="#ffffff">
+        <animate attributeName="width" values="0;752;752;0" keyTimes="0;0.6;0.98;1" dur="9s" begin="1.4s" repeatCount="indefinite"/>
+      </rect>
+    </mask>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="880" height="260" fill="url(#bg)"/>
+    <circle cx="742" cy="26" r="130" fill="url(#halo)"/>
+    <circle cx="118" cy="238" r="110" fill="url(#halo)" opacity="0.7"/>
+    <rect x="0.6" y="0.6" width="878.8" height="258.8" rx="15.4" fill="none" stroke="#243352" stroke-width="1.2"/>
+    <rect x="-260" y="-40" width="200" height="340" fill="url(#shine)" opacity="0.13">
+      <animate attributeName="x" values="-260;940" dur="6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <text x="64" y="60" font-family="'SF Mono',Consolas,Menlo,monospace" font-size="12" letter-spacing="6" fill="#5d7395">W O R K S P A C E</text>
+
+  <text x="64" y="120" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="52" font-weight="800" letter-spacing="1" fill="url(#rb)" opacity="0.5" filter="url(#soft)">ych1314520</text>
+  <text x="64" y="120" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="52" font-weight="800" letter-spacing="1" fill="url(#rb)">ych1314520</text>
+
+  <g mask="url(#tm1)">
+    <text x="64" y="178" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="21" font-weight="600" fill="url(#rb)" textLength="752" lengthAdjust="spacingAndGlyphs">Python · JavaScript · TypeScript · Java · Kotlin · Swift · Dart</text>
+  </g>
+  <rect x="64" y="160" width="3" height="22" fill="#ffffff" opacity="0.85">
+    <animate attributeName="x" values="64;816;816;64" keyTimes="0;0.6;0.98;1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.85;0;0.85" dur="0.9s" repeatCount="indefinite"/>
+  </rect>
+
+  <g mask="url(#tm2)">
+    <text x="64" y="216" font-family="'SF Mono',Consolas,Menlo,'PingFang SC',monospace" font-size="21" font-weight="600" fill="url(#rb)" textLength="752" lengthAdjust="spacingAndGlyphs">Go · Rust · C / C++ / C# · PHP · Ruby · Lua · Shell · SQL · HTML/CSS</text>
+  </g>
+  <rect x="64" y="198" width="3" height="22" fill="#ffffff" opacity="0.85">
+    <animate attributeName="x" values="64;816;816;64" keyTimes="0;0.6;0.98;1" dur="9s" begin="1.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.85;0;0.85" dur="0.9s" begin="0.45s" repeatCount="indefinite"/>
+  </rect>
+</svg>
