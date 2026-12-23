@@ -15,7 +15,7 @@
 | [`rjyz/`](https://ych1314520.github.io/Ych1314520/rjyz/) | 滑块行为校验页：拖到最右侧、松手转圈判定、给出风险分与票据 |
 | `Py.html` / `push.html` / `ucunn.html` | 零散的小页面 |
 | `bfq.html` / `eixnd.html` / `js杨.html` / `一.html` | 较早的实验页面 |
-| [iOS 26 图标包（APK）](https://github.com/ych1314520/Ych1314520/releases/download/v1.0/ios.26.Android.APK) | Android 图标包，31.1 MB：iOS 26 液态玻璃 / 圆角 squircle 风格，覆盖常用 App；配 Nova、Lawnchair 等启动器用 |
+| [iOS 26 图标包（APK）](https://github.com/ych1314520/Ych1314520/releases/download/v1.0/ios.26.Android.APK) | Android 图标包，31.1 MB：iOS 26 液态玻璃 / 圆角 squircle 风格，1010 张图标、覆盖 1318 个应用；配 Nova、Lawnchair 等启动器用 |
 
 ## iOS 26 风格图标包（Android 版 v1.0）
 
@@ -27,15 +27,16 @@
 
 1. 先装一个支持第三方图标包的启动器：Nova、Lawnchair、Niagara、Smart Launcher、Action、ADW、Apex 都可以；三星 One UI、OPPO ColorOS、OnePlus Launcher 也能识别，部分机型需要手动指定
 2. 装这个 APK（系统提示「未知来源」时允许一次）
-3. 打开启动器设置 → 外观 / 图标包 → 选「iOS 26」
+3. 打开启动器设置 → 外观 / 图标包 → 选「iOS26」（包名 `com.example.myiconpack`）
 4. 没马上生效就重启一次启动器
 
 **说明**
 
-- 要求 Android 8.0 及以上，具体最低版本以 APK 清单为准
+- 要求 Android 6.0 及以上（minSdk 23，targetSdk 35）
 - 个人折腾用，不上架应用商店，不商用、不倒卖
 - 图标涉及第三方品牌，如侵权请联系下架
-- 图标数量和具体覆盖了哪些 App，release 说明里没写，仓库里也没有清单，我这边无法确认
+- 覆盖情况是从 APK 里读出来的：`appfilter.xml` 有 1987 条组件映射、对应 1318 个包名，图片资源 1010 张 PNG。包里同时定义了 `iconback` / `iconmask` / `iconupon`，没进映射的 App 走统一底板与遮罩，观感取决于启动器怎么处理
+- 图标本身不是 Apple 官方素材，是 iOS 26 风格的改制版本；第三方标志归各自所有者
 
 
 ## 编程语言
