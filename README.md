@@ -13,6 +13,7 @@
 | 入口 | 说明 |
 | --- | --- |
 | [`rjyz/`](https://ych1314520.github.io/Ych1314520/rjyz/) | 滑块行为校验页：拖到最右侧、松手转圈判定、给出风险分与票据 |
+| [`glass.html`](https://ych1314520.github.io/Ych1314520/glass.html) | 液态玻璃合集：开关/滑块/分段/按钮/卡片/标签栏/搜索 现场可拖，折射引擎照搬 shuding/liquid-glass（MIT）；下附 40 个开源仓库清单 |
 | `Py.html` / `push.html` / `ucunn.html` | 零散的小页面 |
 | `bfq.html` / `eixnd.html` / `js杨.html` / `一.html` | 较早的实验页面 |
 | [iOS 26 图标包（APK）](https://ych1314520.github.io/Ych1314520/ios26.Android.APK) | Android 图标包，31.1 MB：iOS 26 液态玻璃 / 圆角 squircle 风格，1010 张图标、覆盖 1318 个应用；配 Nova、Lawnchair 等启动器用 |
