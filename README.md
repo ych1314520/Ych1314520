@@ -15,7 +15,7 @@
 | [`rjyz/`](https://ych1314520.github.io/Ych1314520/rjyz/) | 滑块行为校验页：拖到最右侧、松手转圈判定、给出风险分与票据 |
 | `Py.html` / `push.html` / `ucunn.html` | 零散的小页面 |
 | `bfq.html` / `eixnd.html` / `js杨.html` / `一.html` | 较早的实验页面 |
-| [iOS 26 图标包（APK）](https://aka.doubaocdn.com/s/VoykEdcHcJ) | Android 图标包，31.1 MB：iOS 26 液态玻璃 / 圆角 squircle 风格，1010 张图标、覆盖 1318 个应用；配 Nova、Lawnchair 等启动器用 |
+| [iOS 26 图标包（APK）](https://ych1314520.github.io/Ych1314520/ios26.Android.APK) | Android 图标包，31.1 MB：iOS 26 液态玻璃 / 圆角 squircle 风格，1010 张图标、覆盖 1318 个应用；配 Nova、Lawnchair 等启动器用 |
 
 ## iOS 26 风格图标包（Android 版 v1.0）
 
@@ -25,9 +25,9 @@
 
 | 线路 | 地址 | 说明 |
 | --- | --- | --- |
-| 主 · CDN 直链 | [aka.doubaocdn.com/s/VoykEdcHcJ](https://aka.doubaocdn.com/s/VoykEdcHcJ) | 点了直接下，不跳转、不经 GitHub，国内快 |
-| 备 · GitHub 原链 | [Releases v1.0 附件](https://github.com/ych1314520/Ych1314520/releases/download/v1.0/ios.26.Android.APK) | 会 302 跳一次到 GitHub 存储，国内可能偏慢 |
-| 备 · 加速前缀 | [gh-proxy.com/…](https://gh-proxy.com/https://github.com/ych1314520/Ych1314520/releases/download/v1.0/ios.26.Android.APK) | 第三方代理，能下，稳定性不由我保证 |
+| 主 · Pages 直链（永久） | [ych1314520.github.io/Ych1314520/ios26.Android.APK](https://ych1314520.github.io/Ych1314520/ios26.Android.APK) | 文件就在本仓库里，没有签名过期、没有 302，只要仓库在就一直能下 |
+| 备 · CDN 直链 | [aka.doubaocdn.com/s/VoykEdcHcJ](https://aka.doubaocdn.com/s/VoykEdcHcJ) | 点了直接下，不跳 GitHub；国内速度通常更快 |
+| 备 · Releases 原链 | [Releases v1.0 附件](https://github.com/ych1314520/Ych1314520/releases/download/v1.0/ios.26.Android.APK) | 会 302 跳到 GitHub 存储的临时签名地址（约 1 小时有效，但每次访问会重新签发） |
 
 三条约到的都是同一个文件，sha256：`28ff07fcbccc95eacfd110d56959fe38110530a74f5ec9475db12f7809e679e0`
 
