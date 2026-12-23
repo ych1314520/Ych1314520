@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1200&color=2FA85C&center=true&vCenter=true&width=520&lines=Just+storing+apps+and+small+tools;Single-file+HTML+%2F+CSS+%2F+JS;Also+Python+%2F+Kotlin+%2F+Shell" alt="typing" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1200&color=2FA85C&center=true&vCenter=true&width=520&v=2&lines=Just+storing+apps+and+small+tools;Single-file+HTML+%2F+CSS+%2F+JS;Also+Python+%2F+Kotlin+%2F+Shell" alt="typing" />
 
 ![visitors](https://komarev.com/ghpvc/?username=ych1314520&label=visitors&color=2fa85c&style=flat-square)
 
@@ -21,7 +21,7 @@
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=java&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
