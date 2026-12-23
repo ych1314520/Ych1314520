@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1200&color=2FA85C&center=true&vCenter=true&width=520&v=2&lines=Just+storing+apps+and+small+tools;Single-file+HTML+%2F+CSS+%2F+JS;Also+Python+%2F+Kotlin+%2F+Shell" alt="typing" />
+<img src="https://ych1314520.github.io/Ych1314520/banner.svg?v=1" alt="ych1314520" width="880" />
 
 ![visitors](https://komarev.com/ghpvc/?username=ych1314520&label=visitors&color=2fa85c&style=flat-square)
 
