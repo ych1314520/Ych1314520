@@ -23,7 +23,7 @@
 纯离线的两步验证器，界面是液态玻璃。五种认证类型：TOTP、HOTP、Steam Guard、mOTP、Yandex；支持扫码导入、明文导出、指纹解锁。没有任何网络请求，密钥只存本机。
 
 - 项目页与说明：[`glass-auth/`](https://github.com/ych1314520/Ych1314520/tree/main/glass-auth)
-- 直接下载：[GlassAuth-15.5.apk](https://ych1314520.github.io/Ych1314520/glass-auth/GlassAuth-15.5.apk)
+- 直接下载：[GlassAuth-15.5.apk](https://github.com/ych1314520/Ych1314520/releases/download/glass-auth-v15.5/GlassAuth-15.5.apk)
 
 ## iOS 26 风格图标包（Android 版 v1.0）
 

@@ -11,7 +11,7 @@
 <img src="https://img.shields.io/badge/size-11.2%20MB-8A9099?style=flat-square" />
 <img src="https://img.shields.io/badge/offline-100%25-34C759?style=flat-square" />
 
-[⬇️ 下载 APK](GlassAuth-15.5.apk) · [🐞 反馈问题](../../issues) · [📄 版本记录](#版本记录)
+[⬇️ 下载 APK](https://github.com/ych1314520/Ych1314520/releases/download/glass-auth-v15.5/GlassAuth-15.5.apk) · [🐞 反馈问题](../../issues) · [📄 版本记录](#版本记录)
 
 </div>
 
@@ -85,7 +85,7 @@
 
 ## 安装
 
-1. 下载 [`GlassAuth-15.5.apk`](GlassAuth-15.5.apk)
+1. 下载 [`GlassAuth-15.5.apk`](https://github.com/ych1314520/Ych1314520/releases/download/glass-auth-v15.5/GlassAuth-15.5.apk)
 2. 允许「安装未知来源应用」
 3. 装完首次打开，添加第一个账户
 
