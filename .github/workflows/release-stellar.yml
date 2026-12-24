@@ -1,0 +1,33 @@
+name: 发布 Stellar APK
+
+on:
+  push:
+    paths:
+      - .github/workflows/release-stellar.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载 APK
+        run: |
+          curl -L --fail --retry 3 --retry-delay 2 -o Stellar_1.1.apk "https://aka.doubaocdn.com/s/9RLEVaRvCc"
+          ls -lh Stellar_1.1.apk
+          size=$(stat -c%s Stellar_1.1.apk)
+          echo "size=$size"
+          test "$size" -gt 20000000
+
+      - name: 建 Release 并上传附件
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view stellar-v1.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create stellar-v1.1 --repo "$GITHUB_REPOSITORY" \
+              --title "Stellar 1.1（液态玻璃）" \
+              --notes "Stellar 1.1 安装包。包名 roro.stellar.manager，versionCode 101000，minSdk 24，targetSdk 37，含 libadb.so，基于 ADB 的设备管理工具，界面为液态玻璃风格。"
+          gh release upload stellar-v1.1 Stellar_1.1.apk --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view stellar-v1.1 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size) \(.url)"'
