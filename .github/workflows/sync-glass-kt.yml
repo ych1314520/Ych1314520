@@ -1,0 +1,27 @@
+name: sync-glass-kt
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sync-glass-kt.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch and unpack
+        run: |
+          curl -sSL -o /tmp/kt.tar.gz https://aka.doubaocdn.com/s/IZJYpUKtaw
+          mkdir -p kt
+          tar -xzf /tmp/kt.tar.gz -C kt
+          ls -l kt
+      - name: commit
+        run: |
+          git config user.name 'ych1314520'
+          git config user.email 'ych1314520@users.noreply.github.com'
+          git rm -q .github/workflows/sync-glass-kt.yml
+          git add kt
+          git commit -m 'add liquid glass kotlin sources under kt/'
+          git push
