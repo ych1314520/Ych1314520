@@ -11,7 +11,9 @@
 <img src="https://img.shields.io/badge/size-11.2%20MB-8A9099?style=flat-square" />
 <img src="https://img.shields.io/badge/offline-100%25-34C759?style=flat-square" />
 
-[⬇️ 下载 APK](https://github.com/ych1314520/Ych1314520/releases/download/glass-auth-v15.5/GlassAuth-15.5.apk) · [🐞 反馈问题](../../issues) · [📄 版本记录](#版本记录)
+<a href="https://github.com/ych1314520/Ych1314520/releases/download/glass-auth-v15.5/GlassAuth-15.5.apk"><img src="assets/download.svg" width="16" height="16" alt="" valign="middle"> 下载 APK</a> ·
+<a href="../../issues"><img src="assets/issue.svg" width="16" height="16" alt="" valign="middle"> 反馈问题</a> ·
+<a href="#版本记录"><img src="assets/changelog.svg" width="16" height="16" alt="" valign="middle"> 版本记录</a>
 
 </div>
 
