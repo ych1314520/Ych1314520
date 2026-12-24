@@ -1,0 +1,33 @@
+name: glass-auth-mail2
+on:
+  push:
+    paths:
+      - '.github/workflows/glass-auth-mail2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch readme
+        run: |
+          python3 - <<'PY'
+          p = 'glass-auth/README.md'
+          s = open(p, encoding='utf-8').read()
+          qq = '[3797197884@qq.com](mailto:3797197884@qq.com)'
+          ms = '[a3236947@outlook.com](mailto:a3236947@outlook.com)'
+          s = s.replace('有问题开 issue，或者发邮件：' + qq + '。',
+                        '有问题开 issue，或者发邮件：' + qq + ' · ' + ms + '。')
+          s = s.replace('联系：' + qq,
+                        '联系：' + qq + ' · ' + ms)
+          open(p, 'w', encoding='utf-8').write(s)
+          print(s.count('a3236947@outlook.com'))
+          PY
+          git config user.name 'ych1314520'
+          git config user.email '3797197884@qq.com'
+          git add glass-auth/README.md
+          git rm -q .github/workflows/glass-auth-mail2.yml || true
+          git commit -m 'glass-auth: add outlook contact email' || true
+          git push || true
