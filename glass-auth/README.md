@@ -37,7 +37,7 @@
 > 这个 App 是我自己写着用的，顺手放出来。
 >
 > 我不做数据生意——它没有任何上报、统计、崩溃收集，装上之后把网断掉照样能用全部功能。
-> 代码和安装包都在这个账号下，有问题直接开 issue，别发邮件，我看得慢。
+> 代码和安装包都在这个账号下。有问题开 issue，或者发邮件：[3797197884@qq.com](mailto:3797197884@qq.com)。
 >
 > —— [@ych1314520](https://github.com/ych1314520)
 
@@ -146,6 +146,6 @@
 
 <div align="center">
 
-Made by [@ych1314520](https://github.com/ych1314520)
+Made by [@ych1314520](https://github.com/ych1314520) · 联系：[3797197884@qq.com](mailto:3797197884@qq.com)
 
 </div>
