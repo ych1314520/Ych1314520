@@ -8,7 +8,7 @@
 
 <div align="center">
 
-<img src="https://ych1314520.github.io/Ych1314520/birthday.svg" alt="生日天数" width="460" height="136" />
+<img src="https://ych1314520.github.io/Ych1314520/birthday.svg" alt="生日天数" width="460" height="150" />
 
 </div>
 
