@@ -1,0 +1,103 @@
+name: 更新生日天数
+
+on:
+  push:
+    paths:
+      - .github/workflows/birthday.yml
+      - birthday.svg
+  workflow_dispatch:
+  schedule:
+    # UTC 16:10 = 北京时间 00:10
+    - cron: "10 16 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: birthday
+  cancel-in-progress: true
+
+jobs:
+  birthday:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 生成 birthday.svg
+        run: |
+          python3 - <<'PY'
+          import datetime, math
+
+          BIRTH_MONTH, BIRTH_DAY = 10, 14
+          tz = datetime.timezone(datetime.timedelta(hours=8))
+          today = datetime.datetime.now(tz).date()
+
+          def birthday_in(y):
+              try:
+                  return datetime.date(y, BIRTH_MONTH, BIRTH_DAY)
+              except ValueError:
+                  return datetime.date(y, BIRTH_MONTH, 28)
+
+          last = birthday_in(today.year)
+          if last > today:
+              last = birthday_in(today.year - 1)
+          nxt = birthday_in(last.year + 1)
+
+          passed = (today - last).days
+          left = (nxt - today).days
+          cycle = (nxt - last).days
+          pct = passed / cycle * 100.0
+
+          W, H = 460, 136
+          CX, CY, R = 70, 68, 36
+          SW = 6
+          circ = 2 * math.pi * R
+          dash = circ * pct / 100.0
+
+          font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif"
+          out = []
+          out.append('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-label="生日天数">' % (W, H, W, H))
+          out.append('<title>新的一岁已走过 %d 天</title>' % passed)
+          out.append('<rect width="%d" height="%d" rx="8" fill="#ffffff"/>' % (W, H))
+          out.append('<rect x="0.5" y="0.5" width="%d" height="%d" rx="8" fill="none" stroke="#e6eaef"/>' % (W - 1, H - 1))
+          out.append('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#eef1f5" stroke-width="%d"/>' % (CX, CY, R, SW))
+          out.append('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#2fa85c" stroke-width="%d" stroke-linecap="round" '
+                     'stroke-dasharray="%.2f %.2f" transform="rotate(-90 %d %d)"/>' % (CX, CY, R, SW, dash, circ, CX, CY))
+          out.append('<text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="24" font-weight="700" fill="#1b1f24">%d</text>' % (CX, CY + 9, font, passed))
+          out.append('<text x="128" y="50" font-family="%s" font-size="15" font-weight="700" fill="#24292f">新的一岁已走过 %d 天</text>' % (font, passed))
+          out.append('<text x="128" y="74" font-family="%s" font-size="12" fill="#57606a">生日 10 月 14 日 · 阳历 · 每岁约 %d 天</text>' % (font, cycle))
+          out.append('<text x="128" y="98" font-family="%s" font-size="12" fill="#8b949e">距下次生日 %s 还有 %d 天 · 已过 %.1f%%</text>' % (font, nxt.isoformat(), left, pct))
+          out.append('</svg>')
+          open("birthday.svg", "w", encoding="utf-8").write("\n".join(out) + "\n")
+          print("today=%s passed=%d left=%d pct=%.2f%%" % (today, passed, left, pct))
+          PY
+
+      - name: 写入 README 并提交
+        run: |
+          python3 - <<'PY'
+          import pathlib
+
+          p = pathlib.Path("README.md")
+          t = p.read_text(encoding="utf-8")
+          block = (
+              '<div align="center">\n\n'
+              '<img src="https://ych1314520.github.io/Ych1314520/birthday.svg" '
+              'alt="生日天数" width="460" height="136" />\n\n'
+              '</div>\n'
+          )
+          if "birthday.svg" in t:
+              print("README 已有生日卡片")
+          else:
+              i = t.find("</div>")
+              if i == -1:
+                  t = block + "\n" + t
+              else:
+                  i += len("</div>")
+                  t = t[:i] + "\n\n" + block + t[i:]
+              p.write_text(t, encoding="utf-8")
+              print("README 已插入生日卡片")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add birthday.svg README.md
+          git diff --cached --quiet || (git commit -m "chore: 更新生日天数" && git push)
