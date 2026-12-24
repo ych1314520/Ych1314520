@@ -15,19 +15,29 @@ jobs:
     steps:
       - name: 下载 APK
         run: |
-          curl -L --fail --retry 3 --retry-delay 2 -o Stellar_1.1.apk "https://aka.doubaocdn.com/s/9RLEVaRvCc"
-          ls -lh Stellar_1.1.apk
-          size=$(stat -c%s Stellar_1.1.apk)
-          echo "size=$size"
-          test "$size" -gt 20000000
+          ok=0
+          for u in "https://aka.doubaocdn.com/s/Qjddcsq3lf" "https://aka.doubaocdn.com/s/9RLEVaRvCc"; do
+            code=$(curl -L --max-time 600 --retry 2 --retry-delay 2 -o Stellar_1.1.apk -w "%{http_code}" "$u" || echo "ERR")
+            size=$(stat -c%s Stellar_1.1.apk 2>/dev/null || echo 0)
+            echo "try $u -> http=$code size=$size"
+            if [ "$code" = "200" ] && [ "$size" -gt 20000000 ]; then ok=1; break; fi
+          done
+          echo "ok=$ok"
+          test "$ok" = "1"
+          sha256sum Stellar_1.1.apk
 
-      - name: 建 Release 并上传附件
+      - name: 建 Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view stellar-v1.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create stellar-v1.1 --repo "$GITHUB_REPOSITORY" \
-              --title "Stellar 1.1（液态玻璃）" \
-              --notes "Stellar 1.1 安装包。包名 roro.stellar.manager，versionCode 101000，minSdk 24，targetSdk 37，含 libadb.so，基于 ADB 的设备管理工具，界面为液态玻璃风格。"
+          gh release view stellar-v1.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 && exit 0
+          gh release create stellar-v1.1 --repo "$GITHUB_REPOSITORY" \
+            --title "Stellar 1.1（液态玻璃）" \
+            --notes "Stellar 1.1 安装包。包名 roro.stellar.manager，versionCode 101000，minSdk 24，targetSdk 37，含 libadb.so。基于 Shizuku 深度定制的 ADB / Root 特权 API 框架，界面为液态玻璃风格。上游开源：https://github.com/roro2239/Stellar"
+
+      - name: 上传附件
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
           gh release upload stellar-v1.1 Stellar_1.1.apk --repo "$GITHUB_REPOSITORY" --clobber
-          gh release view stellar-v1.1 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size) \(.url)"'
+          gh release view stellar-v1.1 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size) bytes \(.url)"'
