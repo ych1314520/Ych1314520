@@ -1,0 +1,125 @@
+name: 更新语言统计
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: langs
+  cancel-in-progress: true
+
+jobs:
+  langs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 生成 langs.svg
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          COLORS = {
+              "HTML": "#E34F26", "CSS": "#563d7c", "SCSS": "#c6538c", "Sass": "#a53b70",
+              "JavaScript": "#F7DF1E", "TypeScript": "#3178C6", "Vue": "#41b883", "Svelte": "#FF3E00",
+              "Python": "#3572A5", "Kotlin": "#7F52FF", "Java": "#b07219", "Swift": "#F05138",
+              "Dart": "#00B4AB", "Go": "#00ADD8", "Rust": "#dea584", "C": "#555555",
+              "C++": "#f34b7d", "C#": "#178600", "Shell": "#89e051", "PowerShell": "#012456",
+              "Batchfile": "#C1F12E", "Lua": "#000080", "PHP": "#4F5D95", "Ruby": "#701516",
+              "Dockerfile": "#384d54", "Makefile": "#427819", "Assembly": "#6E4C13",
+          }
+          DEFAULT = "#8C99B8"
+
+          repo = os.environ["REPO"]
+          token = os.environ["GH_TOKEN"]
+          req = urllib.request.Request(
+              "https://api.github.com/repos/%s/languages" % repo,
+              headers={
+                  "Authorization": "Bearer " + token,
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "langs-svg",
+              },
+          )
+          langs = json.load(urllib.request.urlopen(req, timeout=30))
+          total = sum(langs.values()) or 1
+          items = sorted(langs.items(), key=lambda kv: -kv[1])
+          top = items[:6]
+          rest = sum(v for _, v in items[6:])
+
+          rows = []
+          for name, size in top:
+              rows.append({"name": name, "pct": size * 100.0 / total, "color": COLORS.get(name, DEFAULT)})
+          if rest:
+              rows.append({"name": "其他", "pct": rest * 100.0 / total, "color": "#B9C2CF"})
+
+          W = 460
+          PAD = 20
+          BARW = W - PAD * 2
+          BAR_Y = 52
+          BAR_H = 12
+          per_col = (len(rows) + 1) // 2
+          H = 104 + per_col * 24
+
+          def esc(s):
+              return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+          font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
+          out = []
+          out.append('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-label="最常用的语言">' % (W, H, W, H))
+          out.append('<rect width="%d" height="%d" rx="7" fill="#ffffff"/>' % (W, H))
+          out.append('<text x="%d" y="32" font-family="%s" font-size="16" font-weight="700" fill="#2fa85c">最常用的语言</text>' % (PAD, font))
+          out.append('<text x="%d" y="32" text-anchor="end" font-family="%s" font-size="11" fill="#8b949e">%s</text>' % (W - PAD, font, "%d 种语言" % len(langs)))
+
+          x = PAD
+          for r in rows:
+              w = BARW * r["pct"] / 100.0
+              if w <= 0:
+                  continue
+              out.append('<rect x="%.2f" y="%d" width="%.2f" height="%d" fill="%s"/>' % (x, BAR_Y, w, BAR_H, r["color"]))
+              x += w
+
+          for i, r in enumerate(rows):
+              col = i // per_col
+              line = i % per_col
+              lx = PAD + col * (BARW // 2 + 4)
+              ly = 96 + line * 24
+              out.append('<circle cx="%.1f" cy="%.1f" r="5" fill="%s"/>' % (lx + 5, ly - 4, r["color"]))
+              out.append('<text x="%.1f" y="%d" font-family="%s" font-size="12" fill="#24292f">%s<tspan fill="#57606a"> %.2f%%</tspan></text>' % (lx + 17, ly, font, esc(r["name"]), r["pct"]))
+
+          out.append('</svg>')
+          open("langs.svg", "w", encoding="utf-8").write("\n".join(out) + "\n")
+          print("languages:", ", ".join("%s=%.2f%%" % (r["name"], r["pct"]) for r in rows))
+          PY
+
+      - name: 更新 README 并提交
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+
+          p = pathlib.Path("README.md")
+          if p.exists():
+              t = p.read_text(encoding="utf-8")
+              new = re.sub(
+                  r"https://github-readme-stats\.vercel\.app/api/top-langs/[^\"'>\s]*",
+                  "https://ych1314520.github.io/Ych1314520/langs.svg",
+                  t,
+              )
+              if new != t:
+                  p.write_text(new, encoding="utf-8")
+                  print("README 已换成本仓库自己的 langs.svg")
+              else:
+                  print("README 无需修改")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add langs.svg README.md
+          git diff --cached --quiet || (git commit -m "chore: 更新语言统计" && git push)
