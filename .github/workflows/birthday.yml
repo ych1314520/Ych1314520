@@ -28,73 +28,76 @@ jobs:
           python3 - <<'PY'
           import datetime, math
 
-          BIRTH_MONTH, BIRTH_DAY = 10, 14
+          BM, BD = 10, 14
           tz = datetime.timezone(datetime.timedelta(hours=8))
           today = datetime.datetime.now(tz).date()
 
-          def birthday_in(y):
+          def bd_in(y):
               try:
-                  return datetime.date(y, BIRTH_MONTH, BIRTH_DAY)
+                  return datetime.date(y, BM, BD)
               except ValueError:
-                  return datetime.date(y, BIRTH_MONTH, 28)
+                  return datetime.date(y, BM, 28)
 
-          # 生日当天归零：last 取“已到/已过”的最近一次生日
-          last = birthday_in(today.year)
+          # 生日当天归零
+          last = bd_in(today.year)
           if last > today:
-              last = birthday_in(today.year - 1)
-          nxt = birthday_in(last.year + 1)
+              last = bd_in(today.year - 1)
+          nxt = bd_in(last.year + 1)
 
           passed = (today - last).days
           left = (nxt - today).days
-          # cycle 只用于环形进度，不写在卡片文字里
-          pct = passed / (nxt - last).days * 100.0
+          cycle = (nxt - last).days   # 平年 365，闰年 366，按实际算
+          pct = passed / cycle * 100.0
 
-          W, H = 460, 136
-          CX, CY, R = 68, 68, 35
-          SW = 6
-          circ = 2 * math.pi * R
-          dash = circ * pct / 100.0
+          W, H = 460, 150
+          CX, CY, R, SW = 76, 75, 44, 7
+          CIRC = 2 * math.pi * R
+          dash = CIRC * pct / 100.0
 
           font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif"
-          out = []
-          out.append('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-label="生日天数">' % (W, H, W, H))
-          out.append('<title>新的一岁已走过 %d 天</title>' % passed)
-          out.append('<rect width="%d" height="%d" rx="8" fill="#ffffff"/>' % (W, H))
-          out.append('<rect x="0.5" y="0.5" width="%d" height="%d" rx="8" fill="none" stroke="#e6eaef"/>' % (W - 1, H - 1))
-          out.append('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#eef1f5" stroke-width="%d"/>' % (CX, CY, R, SW))
-          out.append('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#2fa85c" stroke-width="%d" stroke-linecap="round" '
-                     'stroke-dasharray="%.2f %.2f" transform="rotate(-90 %d %d)"/>' % (CX, CY, R, SW, dash, circ, CX, CY))
-          out.append('<text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="23" font-weight="700" fill="#1b1f24">%d</text>' % (CX, CY + 8, font, passed))
-          out.append('<text x="124" y="56" font-family="%s" font-size="15" font-weight="700" fill="#24292f">新的一岁已走过 %d 天</text>' % (font, passed))
-          out.append('<text x="124" y="82" font-family="%s" font-size="12" fill="#8b949e">生日 10 月 14 日（阳历） · 距下次 %s 还有 %d 天</text>' % (font, nxt.isoformat(), left))
-          out.append('</svg>')
-          open("birthday.svg", "w", encoding="utf-8").write("\n".join(out) + "\n")
-          print("today=%s passed=%d left=%d" % (today, passed, left))
+          o = []
+          o.append('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-label="生日天数">' % (W, H, W, H))
+          o.append('<title>新的一岁已走过 %d 天</title>' % passed)
+          o.append('<rect width="%d" height="%d" rx="12" fill="#ffffff"/>' % (W, H))
+          o.append('<rect x="0.5" y="0.5" width="%d" height="%d" rx="12" fill="none" stroke="#e6eaef"/>' % (W - 1, H - 1))
+          o.append('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#eef1f5" stroke-width="%d"/>' % (CX, CY, R, SW))
+          o.append('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#2fa85c" stroke-width="%d" stroke-linecap="round" '
+                     'stroke-dasharray="%.2f %.2f" transform="rotate(-90 %d %d)"/>' % (CX, CY, R, SW, dash, CIRC, CX, CY))
+          o.append('<text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="27" font-weight="700" fill="#1b1f24">%d</text>' % (CX, CY + 9, font, passed))
+          o.append('<text x="150" y="56" font-family="%s" font-size="16" font-weight="700" fill="#24292f">新的一岁已走过 %d 天</text>' % (font, passed))
+          o.append('<text x="150" y="82" font-family="%s" font-size="13" fill="#57606a">生日 10 月 14 日 · 阳历 · 本岁 %d 天</text>' % (font, cycle))
+          o.append('<text x="150" y="108" font-family="%s" font-size="13" fill="#8b949e">距下次生日 %s 还有 %d 天 · 已过 %.1f%%</text>' % (font, nxt.isoformat(), left, pct))
+          o.append('</svg>')
+          open("birthday.svg", "w", encoding="utf-8").write("\n".join(o) + "\n")
+          print("today=%s passed=%d left=%d cycle=%d pct=%.2f%%" % (today, passed, left, cycle, pct))
           PY
 
       - name: 写入 README 并提交
         run: |
           python3 - <<'PY'
-          import pathlib
+          import pathlib, re
 
           p = pathlib.Path("README.md")
           t = p.read_text(encoding="utf-8")
           block = (
               '<div align="center">\n\n'
               '<img src="https://ych1314520.github.io/Ych1314520/birthday.svg" '
-              'alt="生日天数" width="460" height="136" />\n\n'
+              'alt="生日天数" width="460" height="150" />\n\n'
               '</div>\n'
           )
           if "birthday.svg" in t:
-              print("README 已有生日卡片")
+              t2 = re.sub(r'<img src="https://ych1314520\.github\.io/Ych1314520/birthday\.svg"[^>]*/>',
+                          '<img src="https://ych1314520.github.io/Ych1314520/birthday.svg" alt="生日天数" width="460" height="150" />',
+                          t)
+              if t2 != t:
+                  p.write_text(t2, encoding="utf-8")
+                  print("README 图片尺寸已更新")
+              else:
+                  print("README 无需修改")
           else:
               i = t.find("</div>")
-              if i == -1:
-                  t = block + "\n" + t
-              else:
-                  i += len("</div>")
-                  t = t[:i] + "\n\n" + block + t[i:]
-              p.write_text(t, encoding="utf-8")
+              i = len(t) if i == -1 else i + len("</div>")
+              p.write_text(t[:i] + "\n\n" + block + t[i:], encoding="utf-8")
               print("README 已插入生日卡片")
           PY
           git config user.name "github-actions[bot]"
