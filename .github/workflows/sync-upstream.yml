@@ -1,0 +1,49 @@
+name: 同步上游液态玻璃组件
+
+on:
+  push:
+    paths:
+      - .github/workflows/sync-upstream.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 从上游拷原文到 kt/
+        run: |
+          git clone --depth 1 https://github.com/Kyant0/AndroidLiquidGlass /tmp/up
+          U=/tmp/up/app/src/commonMain/kotlin/com/kyant/backdrop/catalog
+          mkdir -p kt
+          cp -f "$U/components/LiquidBottomTabs.kt"   kt/
+          cp -f "$U/components/LiquidBottomTab.kt"    kt/
+          cp -f "$U/components/LiquidButton.kt"       kt/
+          cp -f "$U/components/LiquidSlider.kt"       kt/
+          cp -f "$U/components/LiquidToggle.kt"       kt/
+          cp -f "$U/utils/DampedDragAnimation.kt"     kt/
+          cp -f "$U/utils/DragGestureInspector.kt"    kt/
+          cp -f "$U/utils/InteractiveHighlight.kt"    kt/
+          echo "--- 校验：本地与上游是否完全一致 ---"
+          for f in LiquidBottomTabs LiquidBottomTab LiquidButton LiquidSlider LiquidToggle; do
+            diff -q "$U/components/$f.kt" "kt/$f.kt" && echo "$f.kt 一致"
+          done
+          for f in DampedDragAnimation DragGestureInspector InteractiveHighlight; do
+            diff -q "$U/utils/$f.kt" "kt/$f.kt" && echo "$f.kt 一致"
+          done
+          echo "upstream_commit=$(git -C /tmp/up rev-parse HEAD)"
+
+      - name: 提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kt
+          git diff --cached --quiet || (git commit -m "chore: kt/ 换成上游 Kyant0/AndroidLiquidGlass 原文（无修改）" && git push)
