@@ -16,6 +16,14 @@
 | `Py.html` / `push.html` / `ucunn.html` | 零散的小页面 |
 | `bfq.html` / `eixnd.html` / `js杨.html` / `一.html` | 较早的实验页面 |
 | [iOS 26 图标包（APK）](https://ych1314520.github.io/Ych1314520/ios26.Android.APK) | Android 图标包，31.1 MB：iOS 26 液态玻璃 / 圆角 squircle 风格，1010 张图标、覆盖 1318 个应用；配 Nova、Lawnchair 等启动器用 |
+| [`glass-auth/`](https://github.com/ych1314520/Ych1314520/tree/main/glass-auth) | 玻璃身份验证器（Android APK 15.5）：纯离线两步验证器，TOTP / HOTP / Steam / mOTP / Yandex 五种都支持，液态玻璃界面，11.2 MB |
+
+## 玻璃身份验证器（Android 版 15.5）
+
+纯离线的两步验证器，界面是液态玻璃。五种认证类型：TOTP、HOTP、Steam Guard、mOTP、Yandex；支持扫码导入、明文导出、指纹解锁。没有任何网络请求，密钥只存本机。
+
+- 项目页与说明：[`glass-auth/`](https://github.com/ych1314520/Ych1314520/tree/main/glass-auth)
+- 直接下载：[GlassAuth-15.5.apk](https://ych1314520.github.io/Ych1314520/glass-auth/GlassAuth-15.5.apk)
 
 ## iOS 26 风格图标包（Android 版 v1.0）
 
