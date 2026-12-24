@@ -38,6 +38,7 @@ jobs:
               except ValueError:
                   return datetime.date(y, BIRTH_MONTH, 28)
 
+          # 生日当天要归零：last 取“已到/已过”的最近一次生日
           last = birthday_in(today.year)
           if last > today:
               last = birthday_in(today.year - 1)
@@ -45,7 +46,7 @@ jobs:
 
           passed = (today - last).days
           left = (nxt - today).days
-          cycle = (nxt - last).days
+          cycle = (nxt - last).days  # 本岁实际天数，跨闰年就是 366
           pct = passed / cycle * 100.0
 
           W, H = 460, 136
@@ -57,7 +58,7 @@ jobs:
           font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif"
           out = []
           out.append('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-label="生日天数">' % (W, H, W, H))
-          out.append('<title>新的一岁已走过 %d 天</title>' % passed)
+          out.append('<title>新的一岁已走过 %d 天，本岁共 %d 天</title>' % (passed, cycle))
           out.append('<rect width="%d" height="%d" rx="8" fill="#ffffff"/>' % (W, H))
           out.append('<rect x="0.5" y="0.5" width="%d" height="%d" rx="8" fill="none" stroke="#e6eaef"/>' % (W - 1, H - 1))
           out.append('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#eef1f5" stroke-width="%d"/>' % (CX, CY, R, SW))
@@ -65,11 +66,11 @@ jobs:
                      'stroke-dasharray="%.2f %.2f" transform="rotate(-90 %d %d)"/>' % (CX, CY, R, SW, dash, circ, CX, CY))
           out.append('<text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="24" font-weight="700" fill="#1b1f24">%d</text>' % (CX, CY + 9, font, passed))
           out.append('<text x="128" y="50" font-family="%s" font-size="15" font-weight="700" fill="#24292f">新的一岁已走过 %d 天</text>' % (font, passed))
-          out.append('<text x="128" y="74" font-family="%s" font-size="12" fill="#57606a">生日 10 月 14 日 · 阳历 · 每岁约 %d 天</text>' % (font, cycle))
-          out.append('<text x="128" y="98" font-family="%s" font-size="12" fill="#8b949e">距下次生日 %s 还有 %d 天 · 已过 %.1f%%</text>' % (font, nxt.isoformat(), left, pct))
+          out.append('<text x="128" y="74" font-family="%s" font-size="12" fill="#57606a">阳历 10 月 14 日 · 本岁共 %d 天</text>' % (font, cycle))
+          out.append('<text x="128" y="98" font-family="%s" font-size="12" fill="#8b949e">距 %s 还有 %d 天 · %d/%d = %.1f%%</text>' % (font, nxt.isoformat(), left, passed, cycle, pct))
           out.append('</svg>')
           open("birthday.svg", "w", encoding="utf-8").write("\n".join(out) + "\n")
-          print("today=%s passed=%d left=%d pct=%.2f%%" % (today, passed, left, pct))
+          print("today=%s passed=%d left=%d cycle=%d pct=%.2f%%" % (today, passed, left, cycle, pct))
           PY
 
       - name: 写入 README 并提交
