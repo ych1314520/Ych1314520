@@ -137,6 +137,6 @@
 <div align="center">
 
 <img src="https://github-readme-stats.vercel.app/api?username=ych1314520&show_icons=true&hide_border=true&locale=cn&title_color=2fa85c&icon_color=2fa85c" height="150" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ych1314520&layout=compact&hide_border=true&locale=cn&title_color=2fa85c" height="150" />
+<img src="https://ych1314520.github.io/Ych1314520/langs.svg" height="150" />
 
 </div>
