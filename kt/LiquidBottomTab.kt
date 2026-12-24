@@ -1,4 +1,4 @@
-package dev.ych.glass
+package com.kyant.backdrop.catalog.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement

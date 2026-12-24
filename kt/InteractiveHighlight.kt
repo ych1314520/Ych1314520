@@ -1,4 +1,4 @@
-package dev.ych.glass
+package com.kyant.backdrop.catalog.utils
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
