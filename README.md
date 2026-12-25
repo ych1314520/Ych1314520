@@ -144,17 +144,6 @@ Android / Kotlin / Jetpack Compose 写的液态玻璃（Liquid Glass）组件、
 <div align="center">
 
 <img src="https://github-readme-stats.vercel.app/api?username=ych1314520&show_icons=true&hide_border=true&locale=cn&title_color=2fa85c&icon_color=2fa85c&v=1798207300" height="150" />
-<!-- 语言统计开始 -->
-<div align="center">
-
-🟦 **TypeScript** ██████████████▊░░░░░ 73.78%<br />
-🟫 **Java** ██▏░░░░░░░░░░░░░░░░░ 10.54%<br />
-🟨 **JavaScript** ██▏░░░░░░░░░░░░░░░░░ 10.41%<br />
-⬜ **MDX** ▌░░░░░░░░░░░░░░░░░░░ 2.31%<br />
-🟧 **HTML** ▎░░░░░░░░░░░░░░░░░░░ 1.32%<br />
-🟪 **CSS** ▏░░░░░░░░░░░░░░░░░░░ 0.84%
-
-</div>
-<!-- 语言统计结束 -->
+<img src="langs.svg" alt="最常用的语言" width="460" />
 
 </div>
