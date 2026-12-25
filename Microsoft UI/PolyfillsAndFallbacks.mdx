@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Overview/Polyfills & fallbacks" />
+
+# Polyfills & fallbacks
+
+To support browsers that lack the underlying web-platform features (see
+[Browser support](?path=/docs/overview-browser-support--docs)), add a polyfill for the feature you
+need. Load polyfills before Fluent UI Headless renders so the required APIs are available to the
+components. The browser support matrix shows where each feature is available; the sections below
+explain what to do when a capability is missing.
+
+## Supporting Older Browsers
+
+Overlays don't need a polyfill for CSS anchor positioning: when the browser doesn't support it, Fluent UI Headless
+positions them in JavaScript with `@fluentui/react-positioning` (see
+[CSS anchor positioning](#css-anchor-positioning) below). Base any other decision on the browser capabilities present
+at runtime rather than a browser identity list.
+
+## focusgroup
+
+Roving arrow-key navigation uses the
+[`focusgroup` attribute](https://open-ui.org/components/scoped-focusgroup.explainer/), which no
+browser supports natively yet, and the published library does not apply a polyfill for you. Add the Microsoft
+[`@microsoft/focusgroup-polyfill`](https://github.com/microsoft/polyfills/tree/main/packages/focusgroup) —
+it is progressive and no-ops once browsers ship native support. Without it, arrow-key navigation does
+not work.
+
+## Popover API
+
+Overlays render in the top layer using the
+[Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API). On browsers without it,
+only non-modal `Dialog` surfaces fall back to `dialog.show()`; `Popover` and `Menu` surfaces render in
+place and `Tooltip` logs a development warning. For full coverage on older browsers, add a polyfill.
+Detect support and load it before Fluent UI, for example:
+
+```js
+const hasPopover = typeof HTMLElement !== 'undefined' && typeof HTMLElement.prototype.showPopover === 'function';
+
+if (!hasPopover) {
+  await import('your-popover-polyfill');
+}
+```
+
+## CSS anchor positioning
+
+Overlays are positioned relative to their trigger with
+[CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning). When the browser
+doesn't support it, or an option can't be expressed with CSS (for example `autoSize`, boundaries, function offsets,
+an arrow or a virtual target), the overlay is positioned in JavaScript by `@fluentui/react-positioning` instead. The
+engine is selected at runtime, no polyfill is needed.
+
+The two engines read the direction from different places: CSS from the containing block of the overlay, JavaScript
+from the closest Fluent `Provider` (`dir`). Set both, so that `before` and `after` resolve to the same side. Consult
+the [browser support matrix](?path=/docs/overview-browser-support--docs#detailed-feature-support) for the individual
+CSS properties Fluent UI Headless uses.

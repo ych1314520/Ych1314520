@@ -1,0 +1,119 @@
+import { expect, test } from '../../test/playwright/index.js';
+import { tagName as AccordionTagName } from '../accordion/accordion.options.js';
+import { AccordionItem } from './accordion-item.js';
+import { tagName } from './accordion-item.options.js';
+
+test.describe('Accordion item', () => {
+  test.use({
+    innerHTML: 'Hello, World!',
+    tagName,
+    waitFor: [AccordionTagName],
+  });
+
+  test('should create with document.createElement()', async ({ page, fastPage }) => {
+    await fastPage.setTemplate();
+
+    let hasError = false;
+
+    page.on('pageerror', () => {
+      hasError = true;
+    });
+
+    await page.evaluate(tagName => {
+      document.createElement(tagName);
+    }, tagName);
+
+    expect(hasError).toBe(false);
+  });
+
+  test('should set a default heading level of 2 when `headinglevel` is not provided', async ({ fastPage }) => {
+    const { element } = fastPage;
+
+    await fastPage.setTemplate(/* html */ `
+      <${AccordionTagName}>
+        <${tagName}>
+          <span slot="heading">Heading 1</span>
+          <div>Content 1</div>
+        </${tagName}>
+      </${AccordionTagName}>
+    `);
+
+    await expect(element).toHaveJSProperty('headinglevel', 2);
+  });
+
+  test('should set the `aria-level` attribute on the internal heading element equal to the heading level', async ({
+    fastPage,
+  }) => {
+    const { element } = fastPage;
+    const heading = element.locator(`[role="heading"]`);
+
+    await fastPage.setTemplate({
+      attributes: { 'heading-level': '3' },
+      innerHTML: /* html */ `
+        <span slot="heading">Heading 1</span>
+        <div>Content 1</div>
+      `,
+    });
+
+    await expect(heading).toHaveAttribute('aria-level', '3');
+  });
+
+  test('should set `aria-expanded` property on the internal control equal to the `expanded` property', async ({
+    fastPage,
+  }) => {
+    const { element } = fastPage;
+    const button = element.locator('button');
+
+    await fastPage.setTemplate({ attributes: { expanded: true } });
+
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+
+    await element.evaluate((node: AccordionItem) => {
+      node.expanded = false;
+    });
+
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('should set `disabled` attribute on the internal control equal to the `disabled` property', async ({
+    fastPage,
+  }) => {
+    const { element } = fastPage;
+    const button = element.locator('button');
+
+    await fastPage.setTemplate({ attributes: { disabled: true } });
+
+    await expect(button).toHaveAttribute('disabled');
+
+    await element.evaluate((node: AccordionItem) => {
+      node.disabled = false;
+    });
+
+    await expect(button).not.toHaveAttribute('disabled');
+  });
+
+  test('accordion-item should NOT be expandable via click when accordion is disabled', async ({ fastPage }) => {
+    const { element } = fastPage;
+
+    await fastPage.setTemplate(/* html */ `
+      <${AccordionTagName}>
+        <${tagName}>Item 1</${tagName}>
+        <${tagName} disabled>Item 2</${tagName}>
+        <${tagName}>Item 3</${tagName}>
+      </${AccordionTagName}>
+    `);
+    const firstItem = element.nth(0);
+    const secondItem = element.nth(1);
+
+    await firstItem.click();
+    await expect(firstItem).toHaveAttribute('expanded');
+    await expect(firstItem).toHaveJSProperty('expanded', true);
+
+    await secondItem.click();
+    await expect(secondItem).not.toHaveAttribute('expanded');
+    await expect(secondItem).toHaveJSProperty('expanded', false);
+
+    await expect(firstItem).toHaveAttribute('expanded');
+    await expect(firstItem).toHaveJSProperty('expanded', true);
+  });
+});

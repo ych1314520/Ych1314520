@@ -1,0 +1,212 @@
+name: CI
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+concurrency:
+  # see https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions#example-only-cancel-in-progress-jobs-or-runs-for-the-current-workflow
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NX_PARALLEL: 5 # ubuntu-latest = 4-core CPU / 16 GB of RAM | macos-15-xlarge (arm) = 5-core CPU / 14 GB of RAM
+  NX_PREFER_TS_NODE: true
+  NX_VERBOSE_LOGGING: true
+
+  BROWSERSLIST_IGNORE_OLD_DATA: true
+
+  DEPLOY_HOST: fluentuipr.z22.web.core.windows.net
+  DEPLOY_URL: https://fluentuipr.z22.web.core.windows.net/${{ github.event.pull_request.number || github.ref_name }}
+  DEPLOY_BASE_PATH: ${{ github.event.pull_request.number != '' && format('pull/{0}', github.event.pull_request.number) || format('heads/{0}', github.ref_name) }}
+
+jobs:
+  main:
+    if: ${{ github.repository_owner == 'microsoft' }}
+    runs-on: macos-15-xlarge
+    permissions:
+      contents: 'read'
+      actions: 'read'
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Derive appropriate SHAs for base and head for `nx affected` commands
+        uses: nrwl/nx-set-shas@e602fada7ad5987b0f7b1905e7a99ea1c661514c # v5.1.0
+        with:
+          main-branch-name: 'master'
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          cache: 'yarn'
+          node-version: '22'
+
+      - run: echo number of CPUs "$(getconf _NPROCESSORS_ONLN)"
+
+      - run: yarn install --immutable
+
+      - name: Workspace lint
+        run: |
+          yarn nx run workspace-plugin:check-graph
+          yarn nx sync:check
+          yarn nx g @fluentui/workspace-plugin:tsconfig-base-all --verify
+          yarn nx g @fluentui/workspace-plugin:normalize-package-dependencies --verify
+          yarn nx g @fluentui/workspace-plugin:verify-peer-dependencies --tag=vNext
+
+      - name: Type-check just.config.ts files
+        run: |
+          # following packages need to be build in advance:
+          # @fluentui/api-docs is used within apps/public-docsite-resources/just.config.ts,
+          #
+          # NOTE: we are running this via nx in order to get cache hits later on
+          yarn nx run-many -t build -p api-docs
+          yarn tsc -p ./tsconfig.just-scripts-configs.json
+
+      - name: 'check packages: installed dependencies versions'
+        run: |
+          yarn check:installed-dependencies-versions
+
+      - name: check formatting
+        run: |
+          yarn nx format:check --base origin/master
+
+      - name: build, test, lint, test-ssr (affected)
+        run: |
+          FLUENT_JEST_WORKER=2 yarn nx affected -t build test lint type-check test-ssr test-integration verify-packaging verify-bundle-isolation attw --nxBail
+
+      - name: 'Check for unstaged changes'
+        run: |
+          git status --porcelain
+          git diff-index --quiet HEAD -- || exit 1
+
+  react-compiler-analyzer:
+    if: ${{ github.repository_owner == 'microsoft' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      actions: 'read'
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Derive appropriate SHAs for base and head for `nx affected` commands
+        uses: nrwl/nx-set-shas@e602fada7ad5987b0f7b1905e7a99ea1c661514c # v5.1.0
+        with:
+          main-branch-name: 'master'
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          cache: 'yarn'
+          node-version: '22'
+
+      - run: yarn install --immutable
+
+      - name: React Compiler analysis (affected)
+        run: |
+          yarn nx affected -t react-compiler-analyzer--lint --nxBail
+
+  react-major-versions-integration:
+    if: ${{ github.repository_owner == 'microsoft' }}
+    runs-on: macos-15-xlarge
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Derive appropriate SHAs for base and head for `nx affected` commands
+        uses: nrwl/nx-set-shas@e602fada7ad5987b0f7b1905e7a99ea1c661514c # v5.1.0
+        with:
+          main-branch-name: 'master'
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          cache: 'yarn'
+          node-version: '22'
+
+      - run: echo number of CPUs "$(getconf _NPROCESSORS_ONLN)"
+
+      - run: |
+          yarn install --immutable
+      - run: |
+          yarn rit --react 17 --install-deps
+          yarn rit --react 18 --install-deps
+
+      - name: Verify Cypress installs from RIT temp workspaces (React 17 -> v13, React 18 -> v14)
+        run: |
+          "$GITHUB_WORKSPACE"/tmp/rit/react-17/node_modules/.bin/cypress verify
+          "$GITHUB_WORKSPACE"/tmp/rit/react-18/node_modules/.bin/cypress verify
+
+      - name: React Versions Integration Tests (17,18) - E2E
+        id: e2e
+        run: |
+          yarn nx affected -t test-rit--17--e2e,test-rit--18--e2e --exclude='react-19-tests-v9,react-charting,react'
+
+      - name: Upload E2E failure artifacts if exist
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always() && steps.e2e.outcome == 'failure'
+        with:
+          name: cypress-screenshots-react-test-rit
+          path: |
+            tmp/rit/**/cypress/screenshots/**/*.png
+          retention-days: 1
+
+      - name: React Versions Integration Tests (17,18) - Type-check & Test
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: |
+          FLUENT_JEST_WORKER=2 yarn nx affected -t test-rit--17--type-check,test-rit--18--type-check,test-rit--17--test,test-rit--18--test --exclude='react-19-tests-v9'
+
+  e2e:
+    if: ${{ github.repository_owner == 'microsoft' }}
+    # TODO: switch to macos once problematic tests are fixed
+    # https://github.com/microsoft/fluentui/issues/33173
+    # https://github.com/microsoft/fluentui/issues/33172
+    # Pinned: Playwright 1.56 can't install browsers on ubuntu-latest (26.04). Unpin with the upgrade in #37154.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: 'read'
+      actions: 'read'
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Derive appropriate SHAs for base and head for `nx affected` commands
+        uses: nrwl/nx-set-shas@e602fada7ad5987b0f7b1905e7a99ea1c661514c # v5.1.0
+        with:
+          main-branch-name: 'master'
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          cache: 'yarn'
+          node-version: '22'
+
+      - run: echo number of CPUs "$(getconf _NPROCESSORS_ONLN)"
+
+      - run: yarn install --immutable
+
+      - name: Install Playwright dependencies
+        run: yarn playwright install --with-deps
+
+      - name: Verify Cypress install
+        run: yarn cypress verify
+
+      - name: Cypress/Playwright E2E tests
+        run: yarn nx affected -t e2e --nxBail --parallel 1
+
+      - name: Upload Cypress screenshots if exist
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: failure()
+        with:
+          name: cypress-screenshots
+          path: |
+            apps/*/cypress/screenshots/**/*.png
+            packages/**/cypress/screenshots/**/*.png
+            apps/vr-tests-react-components/dist/e2e-results/**
+          retention-days: 1
