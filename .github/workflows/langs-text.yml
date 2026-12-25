@@ -1,4 +1,4 @@
-name: 语言色块
+name: 语言进度条
 
 on:
   push:
@@ -20,26 +20,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 写 README 语言色块（纯文字，不可点击）
+      - name: 写 README 语言进度条（纯文字，不可点击）
         run: |
           python3 - <<'PY'
           import pathlib, re
           E = {"HTML": "🟧", "Kotlin": "🟪", "TypeScript": "🟦", "JavaScript": "🟨", "Java": "🟫",
                "Python": "🟦", "Go": "🟦", "Rust": "🟫", "C": "⬛", "C++": "🟥", "C#": "🟪",
                "Shell": "🟩", "CSS": "🟪", "SCSS": "🟪", "Sass": "🟪", "Swift": "🟧",
-               "Dart": "🟦", "Vue": "🟩", "PHP": "🟪", "Ruby": "🟥", "Lua": "🟦", "其他": "⬜"}
+               "Dart": "🟦", "Vue": "🟩", "PHP": "🟪", "Ruby": "🟥", "Lua": "🟦", "MDX": "⬜", "其他": "⬜"}
+          FR = ["", "▏", "▎", "▍", "▌", "▋", "▊", "▉"]
+          W = 20
+          def bar(p):
+              k = W * p / 100.0
+              full = int(k)
+              i = int(round((k - full) * 8))
+              tail = ""
+              if i >= 8:
+                  full += 1
+              elif i > 0:
+                  tail = FR[i]
+              full = min(full, W)
+              rest = W - full - (1 if tail else 0)
+              return "█" * full + tail + "░" * max(rest, 0)
           f = pathlib.Path("langs.svg")
           if not f.exists():
               raise SystemExit(0)
           rows = re.findall(r'font-size="12" fill="#24292f">([^<]+)<tspan fill="#57606a"> ([\d.]+)%', f.read_text(encoding="utf-8"))
           if not rows:
               raise SystemExit(0)
-          pal = [(n, float(p), E.get(n, "⬜")) for n, p in rows[:6]]
-          c = [max(1, int(round(20 * p / 100.0))) for _, p, _ in pal]
-          c[0] += 20 - sum(c)
-          bar = "".join(e * k for (_, _, e), k in zip(pal, c))
-          legend = "　　".join("%s **%s** %.2f%%" % (e, n, v) for n, v, e in pal)
-          block = "<!-- 语言统计开始 -->\n<div align=\"center\">\n\n" + bar + "\n\n" + legend + "\n\n</div>\n<!-- 语言统计结束 -->"
+          lines = []
+          for n, v in rows[:6]:
+              p = float(v)
+              lines.append("%s **%s** %s %.2f%%" % (E.get(n, "⬜"), n, bar(p), p))
+          block = "<!-- 语言统计开始 -->\n<div align=\"center\">\n\n" + "<br />\n".join(lines) + "\n\n</div>\n<!-- 语言统计结束 -->"
           p = pathlib.Path("README.md")
           orig = p.read_text(encoding="utf-8")
           t = re.sub(r'<img src="https://ych1314520\.github\.io/Ych1314520/langs\.svg"[^>]*/>', block, orig)
@@ -54,7 +67,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
           git diff --cached --quiet && exit 0
-          git commit -m "chore: 语言统计改为纯文字色块"
+          git commit -m "chore: 语言统计改为纯文字进度条"
           for i in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main || git rebase --abort
