@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "23 2 * * *"
+    - cron: "*/10 * * * *"
 
 permissions:
   contents: write
@@ -130,4 +130,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add langs.svg README.md
-          git diff --cached --quiet || (git commit -m "chore: 语言条改为彩色堆叠并显示全部语言" && git push)
+          git diff --cached --quiet || (git commit -m "chore: 语言条刷新" && git push)
