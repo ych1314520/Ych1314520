@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: 生成 birthday.svg
         run: |
@@ -45,12 +47,11 @@ jobs:
           nxt = bd_in(last.year + 1)
 
           passed = (today - last).days
-          left = (nxt - today).days
-          cycle = (nxt - last).days   # 平年 365，闰年 366，按实际算
+          cycle = (nxt - last).days   # 平年 365 / 闰年 366，只用于环的进度
           pct = passed / cycle * 100.0
 
-          W, H = 460, 150
-          CX, CY, R, SW = 76, 75, 44, 7
+          W, H = 460, 92
+          CX, CY, R, SW = 52, 46, 28, 6
           CIRC = 2 * math.pi * R
           dash = CIRC * pct / 100.0
 
@@ -63,38 +64,32 @@ jobs:
           o.append('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#eef1f5" stroke-width="%d"/>' % (CX, CY, R, SW))
           o.append('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#2fa85c" stroke-width="%d" stroke-linecap="round" '
                      'stroke-dasharray="%.2f %.2f" transform="rotate(-90 %d %d)"/>' % (CX, CY, R, SW, dash, CIRC, CX, CY))
-          o.append('<text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="27" font-weight="700" fill="#1b1f24">%d</text>' % (CX, CY + 9, font, passed))
-          o.append('<text x="150" y="56" font-family="%s" font-size="16" font-weight="700" fill="#24292f">新的一岁已走过 %d 天</text>' % (font, passed))
-          o.append('<text x="150" y="82" font-family="%s" font-size="13" fill="#57606a">生日 10 月 14 日 · 阳历 · 本岁 %d 天</text>' % (font, cycle))
-          o.append('<text x="150" y="108" font-family="%s" font-size="13" fill="#8b949e">距下次生日 %s 还有 %d 天 · 已过 %.1f%%</text>' % (font, nxt.isoformat(), left, pct))
+          o.append('<text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="19" font-weight="700" fill="#1b1f24">%d</text>' % (CX, CY + 7, font, passed))
+          o.append('<text x="104" y="53" font-family="%s" font-size="17" font-weight="600" fill="#24292f">新的一岁已走过 %d 天</text>' % (font, passed))
           o.append('</svg>')
           open("birthday.svg", "w", encoding="utf-8").write("\n".join(o) + "\n")
-          print("today=%s passed=%d left=%d cycle=%d pct=%.2f%%" % (today, passed, left, cycle, pct))
+          print("today=%s passed=%d cycle=%d pct=%.2f%%" % (today, passed, cycle, pct))
           PY
 
       - name: 写入 README 并提交
         run: |
+          set -e
           python3 - <<'PY'
           import pathlib, re
 
           p = pathlib.Path("README.md")
           t = p.read_text(encoding="utf-8")
-          block = (
-              '<div align="center">\n\n'
-              '<img src="https://ych1314520.github.io/Ych1314520/birthday.svg" '
-              'alt="生日天数" width="460" height="150" />\n\n'
-              '</div>\n'
-          )
+          new_tag = ('<img src="https://ych1314520.github.io/Ych1314520/birthday.svg" '
+                     'alt="生日天数" width="460" height="92" />')
           if "birthday.svg" in t:
-              t2 = re.sub(r'<img src="https://ych1314520\.github\.io/Ych1314520/birthday\.svg"[^>]*/>',
-                          '<img src="https://ych1314520.github.io/Ych1314520/birthday.svg" alt="生日天数" width="460" height="150" />',
-                          t)
+              t2 = re.sub(r'<img src="https://ych1314520\.github\.io/Ych1314520/birthday\.svg"[^>]*/>', new_tag, t)
               if t2 != t:
                   p.write_text(t2, encoding="utf-8")
                   print("README 图片尺寸已更新")
               else:
                   print("README 无需修改")
           else:
+              block = '<div align="center">\n\n' + new_tag + '\n\n</div>\n'
               i = t.find("</div>")
               i = len(t) if i == -1 else i + len("</div>")
               p.write_text(t[:i] + "\n\n" + block + t[i:], encoding="utf-8")
@@ -103,4 +98,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add birthday.svg README.md
-          git diff --cached --quiet || (git commit -m "chore: 更新生日天数" && git push)
+          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
+          git commit -m "chore: 生日卡只留已过天数"
+          for i in 1 2 3 4 5; do
+            git push && break
+            git fetch origin main
+            git rebase --autostash origin/main || git rebase --abort || true
+            sleep 5
+          done
