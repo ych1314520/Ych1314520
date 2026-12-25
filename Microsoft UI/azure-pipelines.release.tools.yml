@@ -1,0 +1,30 @@
+pr: none
+trigger: none
+
+# Example: tools_20201022.1
+name: "tools_${{ iif(parameters.dryRun, 'dryrun_', '') }}$(Date:yyyyMMdd)$(Rev:.r)"
+
+parameters:
+  - name: dryRun
+    displayName: Dry Run Mode
+    type: boolean
+    default: false
+
+variables:
+  - template: /.devops/templates/variables/variables.yml@self
+
+resources:
+  repositories:
+    - repository: M365GPT
+      type: git
+      name: 1ESPipelineTemplates/M365GPT
+      ref: refs/tags/release
+
+extends:
+  template: /.devops/templates/release.yml@self
+  parameters:
+    releaseType: official
+    label: tools
+    beachballConfig: scripts/beachball/src/release-tools.config.js
+    nxScope: -p 'tag:tools' --exclude 'tag:npm:private,tag:v8,apps/**'
+    dryRun: ${{ parameters.dryRun }}
