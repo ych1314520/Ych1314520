@@ -1,7 +1,0 @@
-{
-  "type": "patch",
-  "comment": "perf: drop native props allow-list from TagPickerInput and TagPickerControl hooks",
-  "packageName": "@fluentui/react-tag-picker",
-  "email": "dmytrokirpa@microsoft.com",
-  "dependentChangeType": "patch"
-}

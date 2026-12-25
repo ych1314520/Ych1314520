@@ -1,7 +1,0 @@
-{
-  "type": "patch",
-  "comment": "perf: drop native props allow-list from Toast, ToastTitle, ToastBody, ToastFooter and ToastContainer hooks",
-  "packageName": "@fluentui/react-toast",
-  "email": "dmytrokirpa@microsoft.com",
-  "dependentChangeType": "patch"
-}
