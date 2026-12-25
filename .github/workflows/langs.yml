@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: "*/10 * * * *"
 
 permissions:
   contents: write
@@ -26,7 +24,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY'
-          import json, math, os, urllib.request
+          import json, math, os, re, urllib.request
 
           COLORS = {
               "HTML": "#E34F26", "CSS": "#563d7c", "SCSS": "#c6538c", "Sass": "#a53b70",
@@ -39,6 +37,48 @@ jobs:
               "Smali": "#a1b7d2", "Groovy": "#4298b8", "Handlebars": "#f7931e", "Jupyter Notebook": "#DA5B0B",
           }
           DEFAULT = "#8C99B8"
+          SLUG = {
+              "HTML": "html5", "CSS": "css3", "SCSS": "sass", "Sass": "sass",
+              "JavaScript": "javascript", "TypeScript": "typescript", "Vue": "vuedotjs", "Svelte": "svelte",
+              "Python": "python", "Kotlin": "kotlin", "Java": "openjdk", "Swift": "swift",
+              "Dart": "dart", "Go": "go", "Rust": "rust", "C": "c", "C++": "cplusplus", "C#": "csharp",
+              "Shell": "gnubash", "PowerShell": "powershell", "Lua": "lua", "PHP": "php", "Ruby": "ruby",
+              "Dockerfile": "docker", "Makefile": "make", "Assembly": "assemblyscript", "MDX": "mdx",
+              "Handlebars": "handlebarsdotjs", "Groovy": "apachegroovy", "Jupyter Notebook": "jupyter",
+          }
+
+          OVERRIDE = {
+              "Java": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+          }
+
+          def icon_ds(name, cache={}):
+              slug = SLUG.get(name)
+              srcs = []
+              if name in OVERRIDE:
+                  srcs = [OVERRIDE[name]]
+              elif slug:
+                  srcs = ["https://cdn.jsdelivr.net/npm/simple-icons@%s/icons/%s.svg" % (v, slug) for v in ("13", "12", "11")]
+              if not srcs:
+                  return ([], (0.0, 0.0, 24.0, 24.0))
+              if name in cache:
+                  return cache[name]
+              ds, vb = [], (0.0, 0.0, 24.0, 24.0)
+              for url in srcs:
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": "langs-svg"})
+                      txt = urllib.request.urlopen(req, timeout=20).read().decode("utf-8")
+                      ds = re.findall(r'<path[^>]*\sd="([^"]+)"', txt)
+                      m = re.search(r'viewBox="([^"]+)"', txt)
+                      if m:
+                          nums = [float(v) for v in re.split(r"[\s,]+", m.group(1).strip()) if v]
+                          if len(nums) == 4:
+                              vb = tuple(nums)
+                      if ds:
+                          break
+                  except Exception:
+                      ds = []
+              cache[name] = (ds, vb)
+              return cache[name]
 
           repo = os.environ["REPO"]
           token = os.environ["GH_TOKEN"]
@@ -65,9 +105,9 @@ jobs:
           BAR_H = 12
           cols = 1 if len(rows) <= 6 else (2 if len(rows) <= 14 else 3)
           per_col = math.ceil(len(rows) / cols)
-          LEG_TOP = 92
-          STEP = 22
-          H = LEG_TOP + per_col * STEP + 10
+          LEG_TOP = 96
+          STEP = 26
+          H = LEG_TOP + per_col * STEP + 8
 
           def esc(s):
               return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -97,8 +137,15 @@ jobs:
               line = i % per_col
               lx = PAD + col * colw
               ly = LEG_TOP + line * STEP
-              out.append('<circle cx="%.1f" cy="%.1f" r="5" fill="%s"/>' % (lx + 5, ly - 4, r["color"]))
-              out.append('<text x="%.1f" y="%d" font-family="%s" font-size="12" fill="#24292f">%s<tspan fill="#57606a"> %.2f%%</tspan></text>' % (lx + 17, ly, font, esc(r["name"]), r["pct"]))
+              ic, vb = icon_ds(r["name"])
+              if ic:
+                  sc = 18.0 / max(vb[2], vb[3], 1.0)
+                  out.append('<g transform="translate(%.2f,%.2f) scale(%.4f)">' % (lx - vb[0] * sc, (ly - 13.5) - vb[1] * sc, sc))
+                  for d in ic:
+                      out.append('<path d="%s" fill="%s"/>' % (d, r["color"]))
+                  out.append("</g>")
+              pct_s = "&lt;0.01%" if r["pct"] < 0.01 else ("%.2f%%" % r["pct"])
+              out.append('<text x="%.1f" y="%d" font-family="%s" font-size="12" fill="#24292f">%s<tspan fill="#57606a"> %s</tspan></text>' % (lx + 25, ly, font, esc(r["name"]), pct_s))
 
           out.append('</svg>')
           open("langs.svg", "w", encoding="utf-8").write("\n".join(out) + "\n")
