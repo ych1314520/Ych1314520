@@ -1,0 +1,54 @@
+name: 去掉关键词
+
+on:
+  push:
+    paths:
+      - .github/workflows/rm-keywords.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 删关键词行与生成器
+        run: |
+          set -e
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path("README.md")
+          t = p.read_text(encoding="utf-8")
+          n = len(t)
+          t = "\n".join(l for l in t.splitlines() if "关键词 Keywords" not in l)
+          t = re.sub(r"\n{3,}", "\n\n", t)
+          if len(t) != n:
+              p.write_text(t, encoding="utf-8")
+              print("已删除关键词行")
+          else:
+              print("README 无需修改")
+          PY
+          if [ -f .github/workflows/seo-readme.yml ]; then
+            git rm -f .github/workflows/seo-readme.yml
+            echo "已删除 seo-readme.yml"
+          fi
+
+      - name: 提交
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md .github/workflows/
+          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
+          git commit -m "docs: 去掉 README 里的关键词行"
+          for i in 1 2 3 4 5; do
+            git push && break
+            git fetch origin main
+            git rebase --autostash origin/main || git rebase --abort || true
+            sleep 5
+          done
