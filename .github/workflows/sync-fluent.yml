@@ -48,11 +48,14 @@ jobs:
                   n += 1
           print('copied', n)
           PY
+      - name: remove subfolders
+        run: |
+          find "Microsoft UI" -mindepth 1 -type d -print -exec rm -rf {} + || true
       - name: commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "Microsoft UI"
+          git add -A "Microsoft UI"
           git diff --cached --quiet && echo "nothing to commit" && exit 0
           git commit -m "sync: microsoft/fluentui 全量平铺到 Microsoft UI"
           for i in 1 2 3 4 5; do
