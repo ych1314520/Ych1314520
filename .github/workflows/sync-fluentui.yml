@@ -6,6 +6,13 @@ on:
       - '.github/workflows/sync-fluentui.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: fluentui
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
