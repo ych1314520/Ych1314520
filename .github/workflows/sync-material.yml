@@ -1,0 +1,67 @@
+name: sync material components
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-material.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: clone upstream
+        run: |
+          git clone --depth 1 https://github.com/material-components/material-components-android /tmp/mc
+          rm -rf /tmp/mc/.git
+      - name: copy components flat
+        run: |
+          python3 - <<'PY'
+          import os, shutil
+          src = '/tmp/mc/lib/java'
+          dst = 'Material Components'
+          os.makedirs(dst, exist_ok=True)
+          used = {}
+          allrel = []
+          for root, dirs, files in os.walk(src):
+              dirs.sort()
+              for f in sorted(files):
+                  if f.endswith('.java'):
+                      allrel.append(os.path.relpath(os.path.join(root, f), src).replace('\\', '/'))
+          base = [os.path.basename(r) for r in allrel]
+          dup = {b for b in base if base.count(b) > 1}
+          n = 0
+          for rel in allrel:
+              b = os.path.basename(rel)
+              if b in dup:
+                  parent = rel.split('/')[-2]
+                  name = parent + '-' + b
+                  while name in used:
+                      name = 'x-' + name
+              else:
+                  name = b
+              used[name] = rel
+              shutil.copy2(os.path.join(src, rel), os.path.join(dst, name))
+              n += 1
+          print('copied', n, 'dup renamed', len(dup))
+          PY
+      - name: commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "Material Components"
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "sync: material-components-android 组件源码平铺到 Material Components"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || git rebase --abort
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 5
+          done
+          exit 1
