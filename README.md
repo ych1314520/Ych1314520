@@ -15,7 +15,7 @@ Android / Kotlin / Jetpack Compose 写的液态玻璃（Liquid Glass）组件、
 
 <div align="center">
 
-<img src="https://ych1314520.github.io/Ych1314520/birthday.svg" alt="生日天数" width="460" height="150" />
+<img src="https://ych1314520.github.io/Ych1314520/birthday.svg" alt="生日天数" width="460" height="92" />
 
 </div>
 
