@@ -1,0 +1,52 @@
+name: 修 README 下载表
+
+on:
+  push:
+    paths:
+      - .github/workflows/fix-readme-download.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:澶
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 表格改列表
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path("README.md")
+          t = p.read_text(encoding="utf-8")
+          new = """
+          - 主 · [Pages 直链](https://ych1314520.github.io/Ych1314520/ios26.Android.APK) —— 永久
+          - 备 · [CDN 直链](https://aka.doubaocdn.com/s/VoykEdcHcJ) —— 国内快
+          - 备 · [Releases 附件](https://ych1314520.github.io/Ych1314520/ios26.Android.APK) —— 备用
+          """
+          new = "\n".join(line.strip() for line in new.strip().splitlines()) + "\n"
+          pat = re.compile(r"\| 线路 \|.*?\n\n", re.S)
+          if "| 线路 |" not in t:
+              print("表格已不存在")
+          else:
+              t2 = pat.sub(new + "\n", t, count=1)
+              p.write_text(t2, encoding="utf-8")
+              print("已把表格改成三行列表")
+          PY
+      - name: 提交
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
+          git commit -m "style: 下载表改成三行列表，不再横向撑宽"
+          for i in 1 2 3 4 5; do
+            git push && break
+            git fetch origin main
+            git rebase --autostash origin/main || git rebase --abort || true
+            sleep 5
+          done
