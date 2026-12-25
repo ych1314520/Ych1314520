@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="460" height="92" viewBox="0 0 460 92" role="img" aria-label="生日天数">
-<title>新的一岁已走过 72 天</title>
+<title>新的一岁已走过 73 天</title>
 <rect width="460" height="92" rx="12" fill="#ffffff"/>
 <rect x="0.5" y="0.5" width="459" height="91" rx="12" fill="none" stroke="#e6eaef"/>
 <circle cx="52" cy="46" r="28" fill="none" stroke="#eef1f5" stroke-width="6"/>
-<circle cx="52" cy="46" r="28" fill="none" stroke="#2fa85c" stroke-width="6" stroke-linecap="round" stroke-dasharray="34.70 175.93" transform="rotate(-90 52 46)"/>
-<text x="52" y="53" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1b1f24">72</text>
-<text x="104" y="53" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="600" fill="#24292f">新的一岁已走过 72 天</text>
+<circle cx="52" cy="46" r="28" fill="none" stroke="#2fa85c" stroke-width="6" stroke-linecap="round" stroke-dasharray="35.19 175.93" transform="rotate(-90 52 46)"/>
+<text x="52" y="53" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#1b1f24">73</text>
+<text x="104" y="53" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="600" fill="#24292f">新的一岁已走过 73 天</text>
 </svg>
