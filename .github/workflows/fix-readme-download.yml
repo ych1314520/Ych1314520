@@ -9,33 +9,36 @@ on:
 permissions:
   contents: write
 
-jobs:澶
+jobs:
   fix:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
       - name: 表格改列表
         run: |
           python3 - <<'PY'
           import pathlib, re
           p = pathlib.Path("README.md")
           t = p.read_text(encoding="utf-8")
-          new = """
-          - 主 · [Pages 直链](https://ych1314520.github.io/Ych1314520/ios26.Android.APK) —— 永久
-          - 备 · [CDN 直链](https://aka.doubaocdn.com/s/VoykEdcHcJ) —— 国内快
-          - 备 · [Releases 附件](https://ych1314520.github.io/Ych1314520/ios26.Android.APK) —— 备用
-          """
-          new = "\n".join(line.strip() for line in new.strip().splitlines()) + "\n"
-          pat = re.compile(r"\| 线路 \|.*?\n\n", re.S)
+
+          rows = [
+              "- 主 · [Pages 直链](https://ych1314520.github.io/Ych1314520/ios26.Android.APK) —— 永久有效",
+              "- 备 · [CDN 直链](https://aka.doubaocdn.com/s/VoykEdcHcJ) —— 国内更快",
+              "- 备 · [Releases 附件](https://github.com/ych1314520/Ych1314520/releases/download/v1.0/ios.26.Android.APK) —— 302 临时地址",
+          ]
+          new = "\n".join(rows) + "\n\n"
+
           if "| 线路 |" not in t:
               print("表格已不存在")
           else:
-              t2 = pat.sub(new + "\n", t, count=1)
-              p.write_text(t2, encoding="utf-8")
+              t = re.sub(r"\| 线路 \|.*?\n\n", new, t, count=1, flags=re.S)
+              p.write_text(t, encoding="utf-8")
               print("已把表格改成三行列表")
           PY
+
       - name: 提交
         run: |
           set -e
