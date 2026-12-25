@@ -1,0 +1,70 @@
+name: 同步 MIUIX 底栏源码
+
+on:
+  push:
+    paths:
+      - .github/workflows/sync-miuix.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-miuix
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 克隆上游
+        run: git clone --depth 1 https://github.com/compose-miuix-ui/miuix /tmp/up
+
+      - name: 原样拷入 MIUIX
+        run: |
+          set -e
+          UP=/tmp/up
+          FILES="
+          miuix-ui/src/commonMain/kotlin/top/yukonga/miuix/kmp/basic/NavigationBar.kt
+          miuix-ui/src/commonMain/kotlin/top/yukonga/miuix/kmp/internal/NavigationBarInsets.kt
+          miuix-ui/src/commonTest/kotlin/top/yukonga/miuix/kmp/basic/NavigationBarItemColorsTest.kt
+          miuix-ui/src/commonTest/kotlin/top/yukonga/miuix/kmp/internal/NavigationBarInsetsTest.kt
+          miuix-ui/src/desktopTest/kotlin/top/yukonga/miuix/kmp/basic/NavigationBarLabelSpacingTest.kt
+          miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBar.kt
+          miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBarLayout.kt
+          miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationIndicator.kt
+          miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/NavigationDragTarget.kt
+          miuix-glass/src/androidMain/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBarInsets.android.kt
+          miuix-glass/src/desktopMain/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBarInsets.desktop.kt
+          miuix-glass/src/iosMain/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBarInsets.ios.kt
+          miuix-glass/src/macosMain/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBarInsets.macos.kt
+          miuix-glass/src/webMain/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBarInsets.web.kt
+          miuix-glass/src/commonTest/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationDragTest.kt
+          miuix-glass/src/desktopTest/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationActionTest.kt
+          miuix-glass/src/desktopTest/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBarInteractionTest.kt
+          miuix-glass/src/desktopTest/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBlurTest.kt
+          miuix-glass/src/desktopTest/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationColorTest.kt
+          docs/components/basic/navigationbar.md
+          docs/zh_CN/components/basic/navigationbar.md
+          docs/components/glass/glassnavigationbar.md
+          docs/zh_CN/components/glass/glassnavigationbar.md
+          docs/demo/src/commonMain/kotlin/NavigationBarDemo.kt
+          docs/demo/src/commonMain/kotlin/GlassNavigationBarDemo.kt
+          "
+          rm -rf MIUIX
+          for f in $FILES; do
+            mkdir -p "MIUIX/$(dirname "$f")"
+            cp "$UP/$f" "MIUIX/$f"
+            cmp -s "$UP/$f" "MIUIX/$f" || { echo "COPY FAIL $f"; exit 1; }
+          done
+          echo "上游 commit: $(git -C $UP rev-parse HEAD)"
+          find MIUIX -type f | wc -l
+
+      - name: 提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MIUIX
+          git diff --cached --quiet || (git commit -m "feat: 新增 MIUIX 底栏源码（照搬 compose-miuix-ui/miuix 原文）" && git push)
