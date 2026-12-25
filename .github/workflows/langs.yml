@@ -26,7 +26,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, math, os, urllib.request
 
           COLORS = {
               "HTML": "#E34F26", "CSS": "#563d7c", "SCSS": "#c6538c", "Sass": "#a53b70",
@@ -35,7 +35,8 @@ jobs:
               "Dart": "#00B4AB", "Go": "#00ADD8", "Rust": "#dea584", "C": "#555555",
               "C++": "#f34b7d", "C#": "#178600", "Shell": "#89e051", "PowerShell": "#012456",
               "Batchfile": "#C1F12E", "Lua": "#000080", "PHP": "#4F5D95", "Ruby": "#701516",
-              "Dockerfile": "#384d54", "Makefile": "#427819", "Assembly": "#6E4C13",
+              "Dockerfile": "#384d54", "Makefile": "#427819", "Assembly": "#6E4C13", "MDX": "#fcb32c",
+              "Smali": "#a1b7d2", "Groovy": "#4298b8", "Handlebars": "#f7931e", "Jupyter Notebook": "#DA5B0B",
           }
           DEFAULT = "#8C99B8"
 
@@ -52,22 +53,21 @@ jobs:
           langs = json.load(urllib.request.urlopen(req, timeout=30))
           total = sum(langs.values()) or 1
           items = sorted(langs.items(), key=lambda kv: -kv[1])
-          top = items[:6]
-          rest = sum(v for _, v in items[6:])
 
-          rows = []
-          for name, size in top:
-              rows.append({"name": name, "pct": size * 100.0 / total, "color": COLORS.get(name, DEFAULT)})
-          if rest:
-              rows.append({"name": "其他", "pct": rest * 100.0 / total, "color": "#B9C2CF"})
+          rows = [{"name": n, "pct": v * 100.0 / total, "color": COLORS.get(n, DEFAULT)} for n, v in items]
+          if not rows:
+              raise SystemExit(0)
 
           W = 460
           PAD = 20
           BARW = W - PAD * 2
-          BAR_Y = 52
+          BAR_Y = 50
           BAR_H = 12
-          per_col = (len(rows) + 1) // 2
-          H = 104 + per_col * 24
+          cols = 1 if len(rows) <= 6 else (2 if len(rows) <= 14 else 3)
+          per_col = math.ceil(len(rows) / cols)
+          LEG_TOP = 92
+          STEP = 22
+          H = LEG_TOP + per_col * STEP + 10
 
           def esc(s):
               return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -76,28 +76,33 @@ jobs:
           out = []
           out.append('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-label="最常用的语言">' % (W, H, W, H))
           out.append('<rect width="%d" height="%d" rx="7" fill="#ffffff"/>' % (W, H))
-          out.append('<text x="%d" y="32" font-family="%s" font-size="16" font-weight="700" fill="#2fa85c">最常用的语言</text>' % (PAD, font))
-          out.append('<text x="%d" y="32" text-anchor="end" font-family="%s" font-size="11" fill="#8b949e">%s</text>' % (W - PAD, font, "%d 种语言" % len(langs)))
+          out.append('<text x="%d" y="30" font-family="%s" font-size="15" font-weight="700" fill="#2fa85c">最常用的语言</text>' % (PAD, font))
+          out.append('<text x="%d" y="30" text-anchor="end" font-family="%s" font-size="11" fill="#8b949e">%d 种语言</text>' % (W - PAD, font, len(rows)))
+          out.append('<clipPath id="barclip"><rect x="%d" y="%d" width="%d" height="%d" rx="6"/></clipPath>' % (PAD, BAR_Y, BARW, BAR_H))
+          out.append('<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="#eef1f6"/>' % (PAD, BAR_Y, BARW, BAR_H))
 
-          x = PAD
+          segs = []
+          x = float(PAD)
           for r in rows:
               w = BARW * r["pct"] / 100.0
               if w <= 0:
                   continue
-              out.append('<rect x="%.2f" y="%d" width="%.2f" height="%d" fill="%s"/>' % (x, BAR_Y, w, BAR_H, r["color"]))
+              segs.append('<rect x="%.2f" y="%d" width="%.2f" height="%d" fill="%s"/>' % (x, BAR_Y, w, BAR_H, r["color"]))
               x += w
+          out.append('<g clip-path="url(#barclip)">' + "".join(segs) + "</g>")
 
+          colw = BARW / cols
           for i, r in enumerate(rows):
               col = i // per_col
               line = i % per_col
-              lx = PAD + col * (BARW // 2 + 4)
-              ly = 96 + line * 24
+              lx = PAD + col * colw
+              ly = LEG_TOP + line * STEP
               out.append('<circle cx="%.1f" cy="%.1f" r="5" fill="%s"/>' % (lx + 5, ly - 4, r["color"]))
               out.append('<text x="%.1f" y="%d" font-family="%s" font-size="12" fill="#24292f">%s<tspan fill="#57606a"> %.2f%%</tspan></text>' % (lx + 17, ly, font, esc(r["name"]), r["pct"]))
 
           out.append('</svg>')
           open("langs.svg", "w", encoding="utf-8").write("\n".join(out) + "\n")
-          print("languages:", ", ".join("%s=%.2f%%" % (r["name"], r["pct"]) for r in rows))
+          print("languages(%d): %s" % (len(rows), ", ".join("%s=%.2f%%" % (r["name"], r["pct"]) for r in rows)))
           PY
 
       - name: 更新 README 并提交
@@ -108,18 +113,21 @@ jobs:
           p = pathlib.Path("README.md")
           if p.exists():
               t = p.read_text(encoding="utf-8")
+              img = '<img src="langs.svg" alt="最常用的语言" width="460" />'
+              new = re.sub(r"<!-- 语言统计开始 -->.*?<!-- 语言统计结束 -->", img, t, flags=re.S)
+              new = new.replace("https://ych1314520.github.io/Ych1314520/langs.svg", "langs.svg")
               new = re.sub(
                   r"https://github-readme-stats\.vercel\.app/api/top-langs/[^\"'>\s]*",
-                  "https://ych1314520.github.io/Ych1314520/langs.svg",
-                  t,
+                  "langs.svg",
+                  new,
               )
               if new != t:
                   p.write_text(new, encoding="utf-8")
-                  print("README 已换成本仓库自己的 langs.svg")
+                  print("README 已更新为 langs.svg 语言条")
               else:
                   print("README 无需修改")
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add langs.svg README.md
-          git diff --cached --quiet || (git commit -m "chore: 更新语言统计" && git push)
+          git diff --cached --quiet || (git commit -m "chore: 语言条改为彩色堆叠并显示全部语言" && git push)
