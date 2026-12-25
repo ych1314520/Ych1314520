@@ -24,79 +24,41 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib, re
-
-          EMO = [("🟥", "#d73a49"), ("🟧", "#e34f26"), ("🟨", "#f7df1e"),
-                 ("🟩", "#3fb950"), ("🟦", "#3178c6"), ("🟪", "#7f52ff"),
-                 ("🟫", "#8b5a2b"), ("⬛", "#24292f"), ("⬜", "#c9d1d9")]
-          COLORS = {"HTML": "#e34f26", "CSS": "#563d7c", "SCSS": "#c6538c", "Sass": "#a53b70",
-                    "JavaScript": "#f7df1e", "TypeScript": "#3178c6", "Vue": "#41b883", "Svelte": "#ff3e00",
-                    "Python": "#3572a5", "Kotlin": "#7f52ff", "Java": "#b07219", "Swift": "#f05138",
-                    "Dart": "#00b4ab", "Go": "#00add8", "Rust": "#dea584", "C": "#555555",
-                    "C++": "#f34b7d", "C#": "#178600", "Shell": "#89e051", "PowerShell": "#012456",
-                    "Lua": "#000080", "PHP": "#4f5d95", "Ruby": "#701516", "Dockerfile": "#384d54",
-                    "Makefile": "#427819", "Assembly": "#6e4c13"}
-
-          def rgb(h):
-              h = h.lstrip("#")
-              return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-
-          def emo(color):
-              if not color:
-                  return "⬜"
-              r, g, b = rgb(color)
-              best, bd = "⬜", 10 ** 9
-              for e, hh in EMO:
-                  r2, g2, b2 = rgb(hh)
-                  d = (r - r2) ** 2 + (g - g2) ** 2 + (b - b2) ** 2
-                  if d < bd:
-                      best, bd = e, d
-              return best
-
-          svg_p = pathlib.Path("langs.svg")
-          if not svg_p.exists():
-              print("没有 langs.svg")
+          E = {"HTML": "🟧", "Kotlin": "🟪", "TypeScript": "🟦", "JavaScript": "🟨", "Java": "🟫",
+               "Python": "🟦", "Go": "🟦", "Rust": "🟫", "C": "⬛", "C++": "🟥", "C#": "🟪",
+               "Shell": "🟩", "CSS": "🟪", "SCSS": "🟪", "Sass": "🟪", "Swift": "🟧",
+               "Dart": "🟦", "Vue": "🟩", "PHP": "🟪", "Ruby": "🟥", "Lua": "🟦", "其他": "⬜"}
+          f = pathlib.Path("langs.svg")
+          if not f.exists():
               raise SystemExit(0)
-          svg = svg_p.read_text(encoding="utf-8")
-          rows = re.findall(r'font-size="12" fill="#24292f">([^<]+)<tspan fill="#57606a"> ([\d.]+)%', svg)
+          rows = re.findall(r'font-size="12" fill="#24292f">([^<]+)<tspan fill="#57606a"> ([\d.]+)%', f.read_text(encoding="utf-8"))
           if not rows:
-              print("解析不到语言数据")
               raise SystemExit(0)
-
-          pal = [(n, float(p), emo(COLORS.get(n, ""))) for n, p in rows[:6]]
-          counts, used = [], 0
-          for _, pct, _ in pal:
-              c = int(round(20 * pct / 100.0))
-              counts.append(c)
-              used += c
-          counts[0] += 20 - used
-          counts = [max(1, c) for c in counts]
-          bar = "".join(e * c for (_, _, e), c in zip(pal, counts))
+          pal = [(n, float(p), E.get(n, "⬜")) for n, p in rows[:6]]
+          c = [max(1, int(round(20 * p / 100.0))) for _, p, _ in pal]
+          c[0] += 20 - sum(c)
+          bar = "".join(e * k for (_, _, e), k in zip(pal, c))
           legend = "　　".join("%s **%s** %.2f%%" % (e, n, v) for n, v, e in pal)
-          block = ("<!-- 语言统计开始 -->\n<div align=\"center\">\n\n" + bar + "\n\n" + legend +
-                   "\n\n</div>\n<!-- 语言统计结束 -->")
-
+          block = "<!-- 语言统计开始 -->\n<div align=\"center\">\n\n" + bar + "\n\n" + legend + "\n\n</div>\n<!-- 语言统计结束 -->"
           p = pathlib.Path("README.md")
-          t = p.read_text(encoding="utf-8")
-          t = re.sub(r'<img src="https://ych1314520\.github\.io/Ych1314520/langs\.svg"[^>]*/>', block, t)
-          if "<!-- 语言统计开始 -->" in t:
-              t2 = re.sub(r"<!-- 语言统计开始 -->.*?<!-- 语言统计结束 -->", block, t, flags=re.S)
-          else:
-              t2 = t
-          if t2 != t:
-              p.write_text(t2, encoding="utf-8")
+          orig = p.read_text(encoding="utf-8")
+          t = re.sub(r'<img src="https://ych1314520\.github\.io/Ych1314520/langs\.svg"[^>]*/>', block, orig)
+          t = re.sub(r"<!-- 语言统计开始 -->.*?<!-- 语言统计结束 -->", block, t, flags=re.S)
+          if t != orig:
+              p.write_text(t, encoding="utf-8")
               print("README 已更新")
           else:
-              print("README 无变化")
+              print("无变化")
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git diff --cached --quiet && echo "无需提交" && exit 0
+          git diff --cached --quiet && exit 0
           git commit -m "chore: 语言统计改为纯文字色块"
           for i in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main || git rebase --abort
-            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            if git push origin HEAD:main; then exit 0; fi
             sleep 5
           done
           exit 1
