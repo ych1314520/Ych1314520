@@ -24,11 +24,10 @@ jobs:
       - name: 克隆上游
         run: git clone --depth 1 https://github.com/compose-miuix-ui/miuix /tmp/up
 
-      - name: 平铺拷入 MIUIX（不再建子文件夹）
+      - name: 平铺拷入 MIUIX（只留中文文档）
         run: |
           set -e
           UP=/tmp/up
-          # 源路径|目标文件名
           MAP="
           miuix-ui/src/commonMain/kotlin/top/yukonga/miuix/kmp/basic/NavigationBar.kt|NavigationBar.kt
           miuix-ui/src/commonMain/kotlin/top/yukonga/miuix/kmp/internal/NavigationBarInsets.kt|NavigationBarInsets.kt
@@ -49,10 +48,8 @@ jobs:
           miuix-glass/src/desktopTest/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBarInteractionTest.kt|GlassNavigationBarInteractionTest.kt
           miuix-glass/src/desktopTest/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBlurTest.kt|GlassNavigationBlurTest.kt
           miuix-glass/src/desktopTest/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationColorTest.kt|GlassNavigationColorTest.kt
-          docs/components/basic/navigationbar.md|navigationbar.md
-          docs/zh_CN/components/basic/navigationbar.md|navigationbar.zh_CN.md
-          docs/components/glass/glassnavigationbar.md|glassnavigationbar.md
-          docs/zh_CN/components/glass/glassnavigationbar.md|glassnavigationbar.zh_CN.md
+          docs/zh_CN/components/basic/navigationbar.md|底栏.md
+          docs/zh_CN/components/glass/glassnavigationbar.md|玻璃底栏.md
           docs/demo/src/commonMain/kotlin/NavigationBarDemo.kt|NavigationBarDemo.kt
           docs/demo/src/commonMain/kotlin/GlassNavigationBarDemo.kt|GlassNavigationBarDemo.kt
           "
@@ -74,7 +71,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A MIUIX
           if git diff --cached --quiet; then echo "无变化"; exit 0; fi
-          git commit -m "refactor: MIUIX 去掉子文件夹，全部文件平铺"
+          git commit -m "chore: MIUIX 只保留中文文档"
           for i in 1 2 3 4 5; do
             git push && break
             echo "push 被拒，重试 $i"
