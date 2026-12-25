@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: 克隆上游
         run: git clone --depth 1 https://github.com/compose-miuix-ui/miuix /tmp/up
@@ -60,11 +62,20 @@ jobs:
             cmp -s "$UP/$f" "MIUIX/$f" || { echo "COPY FAIL $f"; exit 1; }
           done
           echo "上游 commit: $(git -C $UP rev-parse HEAD)"
-          find MIUIX -type f | wc -l
+          find MIUIX -type f | sort
 
       - name: 提交
         run: |
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add MIUIX
-          git diff --cached --quiet || (git commit -m "feat: 新增 MIUIX 底栏源码（照搬 compose-miuix-ui/miuix 原文）" && git push)
+          git add -A MIUIX
+          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
+          git commit -m "feat: 新增 MIUIX 底栏源码（照搬 compose-miuix-ui/miuix 原文）"
+          for i in 1 2 3 4 5; do
+            git push && break
+            echo "push 被拒，重试 $i"
+            git fetch origin main
+            git rebase --autostash origin/main || git rebase --abort || true
+            sleep 5
+          done
