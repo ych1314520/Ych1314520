@@ -10,15 +10,11 @@
 
 Android / Kotlin / Jetpack Compose 写的液态玻璃（Liquid Glass）组件、iOS 风格图标包、Shizuku 特权工具与单文件网页小工具。
 
-<p><sub>关键词 Keywords：Android · Kotlin · Jetpack Compose · Liquid Glass · 液态玻璃 · 玻璃拟态 Glassmorphism · 毛玻璃 Blur · 图标包 Icon Pack · APK · Shizuku · ADB · Root · KernelSU · GitHub Actions · GitHub Pages · HTML · CSS · JavaScript · WebView · TOTP · 2FA · 身份验证器 · 组件库 UI Components</sub></p>
-
-
 <div align="center">
 
 <img src="https://ych1314520.github.io/Ych1314520/birthday.svg" alt="生日天数" width="460" height="92" />
 
 </div>
-
 
 ## 这里面是什么
 
@@ -65,7 +61,6 @@ Android / Kotlin / Jetpack Compose 写的液态玻璃（Liquid Glass）组件、
 - 图标涉及第三方品牌，如侵权请联系下架
 - 覆盖情况是从 APK 里读出来的：`appfilter.xml` 有 1987 条组件映射、对应 1318 个包名，图片资源 1010 张 PNG。包里同时定义了 `iconback` / `iconmask` / `iconupon`，没进映射的 App 走统一底板与遮罩，观感取决于启动器怎么处理
 - 图标本身不是 Apple 官方素材，是 iOS 26 风格的改制版本；第三方标志归各自所有者
-
 
 ## 编程语言
 
