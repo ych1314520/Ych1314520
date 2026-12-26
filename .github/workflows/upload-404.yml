@@ -1,0 +1,32 @@
+name: 上传 404 页
+
+on:
+  push:
+    paths:
+      - '.github/workflows/upload-404.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下载并解压
+        run: |
+          set -e
+          curl -sL --retry 3 -o /tmp/p.zip "https://aka.doubaocdn.com/s/0AIkdFir4m"
+          unzip -o -q /tmp/p.zip -d .
+          ls -l 404.html logo-1x.png logo-2x.png
+
+      - name: 提交
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
+          git commit -m "加 404 页：样式对齐 GitHub Pages 404"
+          git push
