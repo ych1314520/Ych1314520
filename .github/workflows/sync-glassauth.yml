@@ -1,4 +1,4 @@
-name: 同步身份验证器源码
+name: 整理仓库（身份验证器改英文路径 + 删问号语言）
 
 on:
   push:
@@ -14,40 +14,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  sync:
+  tidy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: 下载并解压
+      - name: 改成英文路径并清理
         run: |
-          set +e
-          CODE=$(curl -sL -o /tmp/src.zip -w '%{http_code}' --retry 3 \
-            "https://aka.doubaocdn.com/s/YFApF0R7NT")
-          SIZE=$(stat -c %s /tmp/src.zip 2>/dev/null || echo 0)
-          unzip -o -q /tmp/src.zip -d . 2>/tmp/unzip.log
-          UZ=$?
-          {
-            echo "下载状态码: $CODE"
-            echo "下载字节: $SIZE"
-            echo "解压退出码: $UZ"
-            echo "java 文件数: $(find . -name '*.java' -newer /tmp/src.zip 2>/dev/null | wc -l)"
-            echo "时间: $(date -u)"
-          } > 同步状态.txt
-          cat 同步状态.txt
-          head -c 500 /tmp/unzip.log >> 同步状态.txt || true
+          set -e
+          mkdir -p glassauth-15.5/src/com/db/glassauth
+          if [ -d "身份验证器15.5/源码/com/db/glassauth" ]; then
+            cp -r "身份验证器15.5/源码/com/db/glassauth/." glassauth-15.5/src/com/db/glassauth/
+            cp "身份验证器15.5/AndroidManifest.xml" glassauth-15.5/AndroidManifest.xml
+            sed 's|源码/|src/|g' "身份验证器15.5/README.md" > glassauth-15.5/README.md
+            rm -rf "身份验证器15.5"
+          fi
+          rm -rf "问号语言"
+          echo "java 文件数: $(ls glassauth-15.5/src/com/db/glassauth | wc -l)"
 
       - name: 提交
-        if: always()
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "无变化"; exit 0; fi
-          git commit -m "chore: 同步身份验证器 15.5 反编译源码"
+          git commit -m "chore: 身份验证器源码改为英文路径，删除问号语言"
           for i in 1 2 3 4 5; do
             git push && break
             echo "push 被拒，重试 $i"
