@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="night">#0B0F14</color>
+    <color name="night_soft">#141A22</color>
+    <color name="violet">#7C6CF0</color>
+    <color name="violet_dark">#5B4BC4</color>
+    <color name="code_bg">#0E141B</color>
+    <color name="code_fg">#E9EDF5</color>
+    <color name="term_green">#7BE495</color>
+    <color name="text_dim">#8A94A3</color>
+</resources>
