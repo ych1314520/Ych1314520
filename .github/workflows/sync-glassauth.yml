@@ -9,26 +9,49 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-glassauth
+  cancel-in-progress: true
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: 下载并解压源码包
+      - name: 下载并解压
         run: |
-          curl -L --retry 3 -o /tmp/src.zip "https://aka.doubaocdn.com/s/YFApF0R7NT"
-          unzip -o -q /tmp/src.zip -d .
-          find "身份验证器15.5" -name '*.java' | wc -l
+          set +e
+          CODE=$(curl -sL -o /tmp/src.zip -w '%{http_code}' --retry 3 \
+            "https://aka.doubaocdn.com/s/YFApF0R7NT")
+          SIZE=$(stat -c %s /tmp/src.zip 2>/dev/null || echo 0)
+          unzip -o -q /tmp/src.zip -d . 2>/tmp/unzip.log
+          UZ=$?
+          {
+            echo "下载状态码: $CODE"
+            echo "下载字节: $SIZE"
+            echo "解压退出码: $UZ"
+            echo "java 文件数: $(find . -name '*.java' -newer /tmp/src.zip 2>/dev/null | wc -l)"
+            echo "时间: $(date -u)"
+          } > 同步状态.txt
+          cat 同步状态.txt
+          head -c 500 /tmp/unzip.log >> 同步状态.txt || true
 
-      - name: 提交到仓库
+      - name: 提交
+        if: always()
         run: |
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "身份验证器15.5"
-          if git diff --cached --quiet; then
-            echo "没有变化"
-          else
-            git commit -m "上传 身份验证器 玻璃版 15.5 反编译源码（jadx 1.5.1）"
-            git push
-          fi
+          git add -A
+          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
+          git commit -m "chore: 同步身份验证器 15.5 反编译源码"
+          for i in 1 2 3 4 5; do
+            git push && break
+            echo "push 被拒，重试 $i"
+            git fetch origin main
+            git rebase --autostash origin/main || git rebase --abort || true
+            sleep 5
+          done
