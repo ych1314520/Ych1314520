@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生日天数</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #f6f7f9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    width: 460px; max-width: calc(100vw - 32px); height: 92px;
+    background: #fff; border: 1px solid #e6eaef; border-radius: 12px;
+    display: flex; align-items: center; gap: 16px; padding: 0 20px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+  }
+  .ring {
+    flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%;
+    background: conic-gradient(#2fa85c var(--p, 0%), #eef1f5 0);
+    display: grid; place-items: center;
+  }
+  .ring .inner {
+    width: 44px; height: 44px; border-radius: 50%; background: #fff;
+    display: grid; place-items: center;
+    font-size: 19px; font-weight: 700; color: #1b1f24;
+    font-variant-numeric: tabular-nums;
+  }
+  .label { font-size: 17px; font-weight: 600; color: #24292f; }
+  .label b { font-weight: 700; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <div class="card" role="img" aria-label="生日天数">
+    <div class="ring" id="ring">
+      <div class="inner" id="num">0</div>
+    </div>
+    <div class="label">新的一岁已走过 <b id="numText">0</b> 天</div>
+  </div>
+
+<script>
+(function () {
+  // 生日：10 月 14 日；生日当天记 0 天，第二天记 1 天
+  var BM = 10, BD = 14;
+  var DAY = 86400000;
+
+  function calc() {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var last = new Date(today.getFullYear(), BM - 1, BD);
+    if (last > today) last = new Date(today.getFullYear() - 1, BM - 1, BD);
+    var next = new Date(last.getFullYear() + 1, BM - 1, BD);
+    var passed = Math.round((today - last) / DAY);
+    var cycle = Math.round((next - last) / DAY);
+    return { passed: passed, cycle: cycle };
+  }
+
+  function render() {
+    var r = calc();
+    var pct = Math.max(0, Math.min(100, r.passed / r.cycle * 100));
+    document.getElementById('num').textContent = r.passed;
+    document.getElementById('numText').textContent = r.passed;
+    document.getElementById('ring').style.setProperty('--p', pct.toFixed(2) + '%');
+    document.title = '新的一岁已走过 ' + r.passed + ' 天';
+  }
+
+  function scheduleMidnight() {
+    var now = new Date();
+    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 3);
+    setTimeout(function () {
+      render();
+      scheduleMidnight();
+    }, next - now);
+  }
+
+  render();
+  scheduleMidnight();
+  setInterval(render, 60000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) render();
+  });
+})();
+</script>
+</body>
+</html>
