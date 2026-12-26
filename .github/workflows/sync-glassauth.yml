@@ -1,4 +1,4 @@
-name: 整理仓库（身份验证器改英文路径 + 删问号语言）
+name: 上传 GlassAuth 真实源码
 
 on:
   push:
@@ -14,25 +14,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tidy:
+  sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: 改成英文路径并清理
+      - name: 拉源码包并替换反编译目录
         run: |
           set -e
-          mkdir -p glassauth-15.5/src/com/db/glassauth
-          if [ -d "身份验证器15.5/源码/com/db/glassauth" ]; then
-            cp -r "身份验证器15.5/源码/com/db/glassauth/." glassauth-15.5/src/com/db/glassauth/
-            cp "身份验证器15.5/AndroidManifest.xml" glassauth-15.5/AndroidManifest.xml
-            sed 's|源码/|src/|g' "身份验证器15.5/README.md" > glassauth-15.5/README.md
-            rm -rf "身份验证器15.5"
-          fi
-          rm -rf "问号语言"
-          echo "java 文件数: $(ls glassauth-15.5/src/com/db/glassauth | wc -l)"
+          curl -sL --retry 3 -o /tmp/src.zip "https://aka.doubaocdn.com/s/tO5bswVBdw"
+          unzip -o -q /tmp/src.zip -d .
+          rm -rf glassauth-15.5
+          echo "文件数: $(find GlassAuth -type f | wc -l)"
 
       - name: 提交
         run: |
@@ -41,7 +36,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "无变化"; exit 0; fi
-          git commit -m "chore: 身份验证器源码改为英文路径，删除问号语言"
+          git commit -m "上传 身份验证器（GlassAuth）真实 Kotlin 源码，移除反编译目录"
           for i in 1 2 3 4 5; do
             git push && break
             echo "push 被拒，重试 $i"
