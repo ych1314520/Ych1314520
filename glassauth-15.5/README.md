@@ -10,7 +10,7 @@ APK 里没有原始工程，只有编译后的 dex。这里的 Java 是用 **jad
 
 ## 目录
 
-- `源码/com/db/glassauth/`：App 自己的 79 个 Java 文件（界面、账号、备份、PIN 等）
+- `src/com/db/glassauth/`：App 自己的 79 个 Java 文件（界面、账号、备份、PIN 等）
 - `AndroidManifest.xml`：反编译出的清单（权限、组件、版本号齐全）
 - 第三方库（androidx、kotlin、zxing、kyant/backdrop 玻璃效果库）没有放进来
 

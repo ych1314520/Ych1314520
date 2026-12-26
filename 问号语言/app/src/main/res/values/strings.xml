@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">问号语言</string>
-    <string name="code_hint">\? 你好 ?\n???标题?我的画面</string>
-    <string name="screen_hint">这里显示画面\n用三个问号开头写画面指令，点运行就看到网页</string>
-</resources>
