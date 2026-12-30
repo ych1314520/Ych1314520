@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
-<title>2027 跨年倒计时</title>
+<title>跨年倒计时</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;overflow:hidden;background:#05060f}
@@ -135,9 +135,9 @@
 <div class="vignette"></div>
 
 <div class="ui">
-  <div class="kicker" id="kicker">2026 · 最后一天</div>
+  <div class="kicker" id="kicker">·</div>
 
-  <div class="hero" id="hero">2027</div>
+  <div class="hero" id="hero">·</div>
 
   <div class="sub" id="sub">这一年，辛苦你了</div>
   <div class="sub-en" id="suben">HAPPY NEW YEAR</div>
@@ -165,17 +165,40 @@
 
 <div class="yearbar">
   <div class="track"><div class="fill" id="fill"></div></div>
-  <div class="bartext" id="bartext">2026 已走过 99.9%</div>
+  <div class="bartext" id="bartext">&nbsp;</div>
 </div>
 
 <script>
 (function(){
   'use strict';
 
-  // ====== 目标时间：2027-01-01 00:00:00（本机时区） ======
-  var TARGET = new Date(2027, 0, 1, 0, 0, 0).getTime();
-  var YEAR_START = new Date(2026, 0, 1, 0, 0, 0).getTime();
-  var YEAR_END = TARGET;
+  // ==========================================================
+  // 年份全自动：读设备本机时间，自动算下一个元旦
+  // 2027 / 2028 / ... / 2049 / 2050 任何一年打开都对，不写死年份
+  // 元旦后 3 天内打开，直接进入「新年快乐」庆祝态
+  // ==========================================================
+  var GRACE = 3 * 86400000; // 元旦庆祝态保留 3 天
+
+  function yearPlan(ms){
+    var d = new Date(ms);
+    var y = d.getFullYear();
+    var jan1Cur = new Date(y, 0, 1, 0, 0, 0).getTime();
+
+    if (ms >= jan1Cur && ms - jan1Cur < GRACE){
+      return {
+        mode: 'celebrate', year: y, curYear: y,
+        curStart: jan1Cur,
+        curEnd: new Date(y + 1, 0, 1, 0, 0, 0).getTime(),
+        target: jan1Cur
+      };
+    }
+
+    var target = new Date(y + 1, 0, 1, 0, 0, 0).getTime();
+    return {
+      mode: 'countdown', year: y + 1, curYear: y,
+      curStart: jan1Cur, curEnd: target, target: target
+    };
+  }
 
   var $ = function(id){ return document.getElementById(id); };
   var els = {
@@ -325,11 +348,29 @@
     o.start(); o.stop(actx.currentTime + 1.0);
   }
 
-  // ====== 文案轮播（跨年前） ======
-  var LINES = ['这一年，辛苦你了', '还有几个小时，2027 就到', '把没做完的，留给明年'];
-  var lineIdx = 0, subTimer = null;
+  // ====== 按年份动态生成的文案 ======
+  function isLastDay(d){ return d.getMonth() === 11 && d.getDate() === 31; }
+  function kickerText(plan, ms){
+    var d = new Date(ms);
+    if (plan.mode === 'celebrate') return plan.year + ' · 新年快乐';
+    return plan.curYear + (isLastDay(d) ? ' · 最后一天' : ' · 距离 ' + plan.year);
+  }
+  function linesFor(plan, ms){
+    var left = plan.target - ms, head;
+    if (left <= 0){
+      head = '新年快乐';
+    } else if (left < 86400000){
+      head = '还有几个小时，' + plan.year + ' 就到';
+    } else {
+      head = '还有 ' + Math.floor(left / 86400000) + ' 天，' + plan.year + ' 就到';
+    }
+    return ['这一年，辛苦你了', head, '把没做完的，留给明年'];
+  }
+
+  // ====== 文案轮播 ======
+  var LINES = ['这一年，辛苦你了'], lineIdx = 0;
   function rotateSub(){
-    subTimer = setInterval(function(){
+    setInterval(function(){
       if (document.body.classList.contains('done')) return;
       els.sub.classList.add('fade');
       setTimeout(function(){
@@ -344,22 +385,20 @@
   var done = false, lastBeepSec = -1;
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
 
-  function updateYearBar(now){
-    var p = (now - YEAR_START) / (YEAR_END - YEAR_START);
+  function updateYearBar(now, plan){
+    var p = (now - plan.curStart) / (plan.curEnd - plan.curStart);
     p = Math.max(0, Math.min(1, p));
     els.fill.style.width = (p * 100).toFixed(3) + '%';
-    els.bartext.textContent = now < YEAR_END
-      ? '2026 已走过 ' + (p * 100).toFixed(2) + '%'
-      : '2027 已走过 ' + (((now - YEAR_END) / (new Date(2028, 0, 1).getTime() - YEAR_END)) * 100).toFixed(2) + '%';
+    els.bartext.textContent = plan.curYear + ' 已走过 ' + (p * 100).toFixed(2) + '%';
   }
 
-  function celebrate(){
+  function celebrate(plan){
     if (done) return;
     done = true;
     document.body.classList.add('done');
-    els.kicker.textContent = '2027 · 新年快乐';
+    els.kicker.textContent = plan.year + ' · 新年快乐';
     els.sub.textContent = '新年快乐';
-    els.suben.textContent = 'HAPPY NEW YEAR 2027';
+    els.suben.textContent = 'HAPPY NEW YEAR ' + plan.year;
     els.tip.style.display = 'none';
     boom(); beep(880, 0.5, 0.14);
     barrage();
@@ -370,16 +409,30 @@
     }, 900);
   }
 
+  var plan = null;
+
   function tick(){
     var now = Date.now();
-    updateYearBar(now);
-    var left = TARGET - now;
+    plan = yearPlan(now);
+    updateYearBar(now, plan);
 
-    if (left <= 0){
-      celebrate();
+    if (plan.mode === 'celebrate'){
+      els.hero.textContent = plan.year;
+      els.kicker.textContent = kickerText(plan, now);
+      celebrate(plan);
       return;
     }
     if (done) return;
+
+    if (els.hero.textContent !== String(plan.year)){
+      els.hero.textContent = plan.year;
+      els.kicker.textContent = kickerText(plan, now);
+      LINES = linesFor(plan, now);
+      lineIdx = 0;
+      els.sub.textContent = LINES[0];
+    }
+
+    var left = plan.target - now;
 
     var s = Math.floor(left / 1000);
     var d = Math.floor(s / 86400); s -= d * 86400;
